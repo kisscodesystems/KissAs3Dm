@@ -24,6 +24,8 @@
  *   that arrives: that answer is the proof that the communication works
  * - the second content displays the code snippet of the communication being
  *   demonstrated, and that snippet can be copied to the clipboard
+ * - the button bar of the contents is hidden, so a link under the answer leads to that
+ *   snippet and a link in front of the button of the copying leads back
  */
 package com.kisscodesystems.KissAs3Dm.widget
 {
@@ -35,6 +37,7 @@ package com.kisscodesystems.KissAs3Dm.widget
   import com.kisscodesystems.KissAs3Fw.enum.EnumEvents;
   import com.kisscodesystems.KissAs3Fw.enum.EnumOrientations;
   import com.kisscodesystems.KissAs3Fw.enum.EnumTextTypes;
+  import com.kisscodesystems.KissAs3Fw.ui.ButtonLink;
   import com.kisscodesystems.KissAs3Fw.ui.ButtonText;
   import com.kisscodesystems.KissAs3Fw.ui.TextBox;
   import com.kisscodesystems.KissAs3Fw.ui.TextLabel;
@@ -54,8 +57,10 @@ package com.kisscodesystems.KissAs3Dm.widget
     protected var actionOBJ:ButtonText = null;
     // whether a request is on its way at the moment
     protected var requestPending:Boolean = false;
-    // the label of the answer of the server, the last row of the content
+    // the label of the answer of the server, the last row of the content but one
     private var answerVAL:TextLabel = null;
+    // the link leading to the content of the snippet, the last row of the content
+    private var getCodeOBJ:ButtonLink = null;
     // the cell of the content the next row of it goes into
     private var nextCellIndex:int = 0;
     // The labels kept inside the width of one row: a text longer than that is broken into
@@ -68,9 +73,11 @@ package com.kisscodesystems.KissAs3Dm.widget
     private var pendingText:String = "...";
     // the index of the content displaying the code snippet of the demonstration
     private var indexCode:int = -1;
-    // the first line of that content: the button copying that snippet and the label telling
-    // that it has been copied, standing next to it in a sprite of the two of them
+    // the first line of that content: the link leading back to the rows, the button
+    // copying that snippet and the label telling that it has been copied, standing next to
+    // each other in a sprite of the three of them
     private var codeHeaderSprite:BaseSprite = null;
+    private var backOBJ:ButtonLink = null;
     private var copyOBJ:ButtonText = null;
     private var copiedVAL:TextLabel = null;
     // the milliseconds the label of the copying is displayed for, and the timer taking it
@@ -183,10 +190,14 @@ package com.kisscodesystems.KissAs3Dm.widget
       application.trace("<" + this + " WebWidget addListenersToElements> called.", 4);
       actionOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CLICK(), actionClick);
       getContentBaseEventDispatcher().addEventListener(EnumEvents.EVENT_DIMENSIONS_CHANGED(), contentResized);
+      getContentBaseEventDispatcher().addEventListener(EnumEvents.EVENT_EDGE_INSETS_CHANGED(), contentResized);
       // the content of the snippet is the one that could not be built at all, and then
       // there is neither a button of the copying nor a box of that snippet to be listened to
       if (indexCode > -1)
       {
+        getCodeOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CLICK(), getCodeClick);
+        backOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CLICK(), backClick);
+        backOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_DIMENSIONS_CHANGED(), codeHeaderResized);
         copyOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CLICK(), copyClick);
         copyOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_DIMENSIONS_CHANGED(), codeHeaderResized);
         copiedVAL.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_DIMENSIONS_CHANGED(), codeHeaderResized);
@@ -212,8 +223,8 @@ package com.kisscodesystems.KissAs3Dm.widget
       createRowLabel().setLabel(descriptionCode);
     }
     /**
-     * Builds the two last rows of the content: the button starting the request and the
-     * label of the answer of the server standing under it. That answer is an empty one
+     * Builds the two rows closing the demonstration: the button starting the request and
+     * the label of the answer of the server standing under it. That answer is an empty one
      * until the first request has been sent.
      */
     private function createActionRow():void
@@ -239,9 +250,10 @@ package com.kisscodesystems.KissAs3Dm.widget
     }
     /**
      * Builds the second content of this widget: the code snippet of the communication
-     * being demonstrated. The button copying that snippet and the label telling that it
-     * has been copied stand in one sprite, which is docked to the top of this content, and
-     * the box of the snippet fills the room that is left under it.
+     * being demonstrated, and the link leading to it, the last row of the first content.
+     * The link leading back, the button copying that snippet and the label telling that
+     * it has been copied stand in one sprite, which is docked to the top of this content,
+     * and the box of the snippet fills the room that is left under it.
      */
     private function createCodeContent():void
     {
@@ -252,10 +264,17 @@ package com.kisscodesystems.KissAs3Dm.widget
         application.trace("<" + this + " WebWidget createCodeContent> the content of the code could not be built!", 6);
         return;
       }
+      getCodeOBJ = new ButtonLink(application);
+      addToContent(indexBasic, getCodeOBJ, nextCellIndex);
+      nextCellIndex++;
+      getCodeOBJ.setLabel(EnumTextKeysDemo.WIDGET_ACTION_GET_CODE());
       setOrientation(indexCode, EnumOrientations.ORIENTATION_DOCK());
       codeHeaderSprite = new BaseSprite(application);
       addToContent(indexCode, codeHeaderSprite, 0);
       setElementDock(indexCode, codeHeaderSprite, EnumDocks.DOCK_TOP());
+      backOBJ = new ButtonLink(application);
+      codeHeaderSprite.addChild(backOBJ);
+      backOBJ.setLabel(EnumTextKeysDemo.WIDGET_ACTION_BACK());
       copyOBJ = new ButtonText(application);
       codeHeaderSprite.addChild(copyOBJ);
       copyOBJ.setLabel(EnumTextKeysDemo.WIDGET_ACTION_COPY());
@@ -316,9 +335,10 @@ package com.kisscodesystems.KissAs3Dm.widget
       return getContentDw() - 2 * gap;
     }
     /**
-     * Places the button of the copying and the label of it next to each other, and takes
-     * the dimensions of the sprite holding the two of them afterwards: that sprite is the
-     * element the content of the snippet measures its first strip by.
+     * Places the link leading back, the button of the copying and the label of it next to
+     * each other, every one of them in the vertical middle of the tallest one, and takes
+     * the dimensions of the sprite holding the three of them afterwards: that sprite is
+     * the element the content of the snippet measures its first strip by.
      */
     private function reposCodeHeader():void
     {
@@ -328,11 +348,11 @@ package com.kisscodesystems.KissAs3Dm.widget
         return;
       }
       const margin:int = application.getDynamicsConfig().getAppMargin();
-      copyOBJ.setCxy(0, 0);
-      copiedVAL.setCxy(copyOBJ.getCx(true) + margin
-        , int((copyOBJ.getDh() - copiedVAL.getDh()) / 2));
-      codeHeaderSprite.setDwh(copiedVAL.getCx(true)
-        , Math.max(copyOBJ.getDh(), copiedVAL.getDh()));
+      const headerDh:int = Math.max(backOBJ.getDh(), copyOBJ.getDh(), copiedVAL.getDh());
+      backOBJ.setCxy(0, int((headerDh - backOBJ.getDh()) / 2));
+      copyOBJ.setCxy(backOBJ.getCx(true) + margin, int((headerDh - copyOBJ.getDh()) / 2));
+      copiedVAL.setCxy(copyOBJ.getCx(true) + margin, int((headerDh - copiedVAL.getDh()) / 2));
+      codeHeaderSprite.setDwh(copiedVAL.getCx(true), headerDh);
     }
     /**
      * Writes the code snippet of the demonstration into the box of it. That snippet is the
@@ -366,8 +386,10 @@ package com.kisscodesystems.KissAs3Dm.widget
     /**
      * Counts the width of the rows again after the content of this widget has been
      * resized: this widget can be resized by the one using the application and it takes
-     * other dimensions in the mobile widget mode as well.
-     * @param e the dimensions changed event of that content
+     * other dimensions in the mobile widget mode as well. The room the side strips of the
+     * scroll of the content keep while it is scrolled vertically changes that width as
+     * well (see getContentDw of Widget), so the rows stand between those strips.
+     * @param e the dimensions changed or the edge insets changed event of that content
      */
     private function contentResized(e:Event):void
     {
@@ -399,6 +421,26 @@ package com.kisscodesystems.KissAs3Dm.widget
       application.trace("<" + this + " WebWidget codeHeaderResized> called.", 4);
       application.trace("<" + this + " WebWidget codeHeaderResized> e: " + e, 3);
       reposCodeHeader();
+    }
+    /**
+     * Leads to the content of the code snippet.
+     * @param e the click event of the link leading to the snippet
+     */
+    private function getCodeClick(e:Event):void
+    {
+      application.trace("<" + this + " WebWidget getCodeClick> called.", 4);
+      application.trace("<" + this + " WebWidget getCodeClick> e: " + e, 3);
+      setActiveContent(indexCode);
+    }
+    /**
+     * Leads back to the first content, the one of the rows of the demonstration.
+     * @param e the click event of the link leading back
+     */
+    private function backClick(e:Event):void
+    {
+      application.trace("<" + this + " WebWidget backClick> called.", 4);
+      application.trace("<" + this + " WebWidget backClick> e: " + e, 3);
+      setActiveContent(indexBasic);
     }
     /**
      * Puts the code snippet onto the clipboard, displays the label telling that it is
@@ -477,12 +519,14 @@ package com.kisscodesystems.KissAs3Dm.widget
       actionOBJ = null;
       requestPending = false;
       answerVAL = null;
+      getCodeOBJ = null;
       nextCellIndex = 0;
       maxWidthLabelsARR = null;
       rowDw = 0;
       pendingText = null;
       indexCode = -1;
       codeHeaderSprite = null;
+      backOBJ = null;
       copyOBJ = null;
       copiedVAL = null;
       copiedMs = 0;

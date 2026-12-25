@@ -47,9 +47,11 @@ package com.kisscodesystems.KissAs3Dm
           , EnumWidgetsDemo.TEXTAREA(), EnumWidgetsDemo.TEXTINPUT()
           , EnumWidgetsDemo.BUTTONTEXT(), EnumWidgetsDemo.BUTTONLINK()
           , EnumWidgetsDemo.BUTTONBAR(), EnumWidgetsDemo.SWITCHER()
+          , EnumWidgetsDemo.BUTTONFILE()
           , EnumWidgetsDemo.COLORPICKER(), EnumWidgetsDemo.COLORPANEL()
           , EnumWidgetsDemo.DATEPICKER(), EnumWidgetsDemo.DATEPANEL()
           , EnumWidgetsDemo.LISTPICKER(), EnumWidgetsDemo.LISTPANEL()
+          , EnumWidgetsDemo.COUNTRY()
           , EnumWidgetsDemo.CONTENTSINGLE(), EnumWidgetsDemo.CONTENTMULTIPLE()
           , EnumWidgetsDemo.WIDGET(), EnumWidgetsDemo.APPLICATION()
           , EnumWidgetsDemo.ICON(), EnumWidgetsDemo.IMAGE()
@@ -57,8 +59,8 @@ package com.kisscodesystems.KissAs3Dm
           , EnumWidgetsDemo.CAMERA(), EnumWidgetsDemo.BOARD()
           , EnumWidgetsDemo.WATCH(), EnumWidgetsDemo.RATER()
           , EnumWidgetsDemo.POTMETER(), EnumWidgetsDemo.XMLLISTER()
-          , EnumWidgetsDemo.MORE(), EnumWidgetsDemo.URLREQUEST()
-          , EnumWidgetsDemo.NETCONNECTION()];
+          , EnumWidgetsDemo.MORE(), EnumWidgetsDemo.TOASTMANAGER()
+          , EnumWidgetsDemo.URLREQUEST(), EnumWidgetsDemo.NETCONNECTION()];
     }
     /**
      * Frees everything this suite holds.

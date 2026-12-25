@@ -35,6 +35,8 @@ package com.kisscodesystems.KissAs3Dm.suite
   import com.kisscodesystems.KissAs3Dm.manager.NetConnectionManagerDemo;
   import com.kisscodesystems.KissAs3Dm.manager.WidgetManagerDemo;
   import com.kisscodesystems.KissAs3Dm.widget.DemoWidget;
+  import com.kisscodesystems.KissAs3Dm.widget.PropertyWidget;
+  import com.kisscodesystems.KissAs3Fw.base.BaseScroll;
   import com.kisscodesystems.KissAs3Fw.Application;
   import com.kisscodesystems.KissAs3Fw.ui.Widget;
   import com.kisscodesystems.KissAs3Ut.UnitTestReport;
@@ -62,6 +64,7 @@ package com.kisscodesystems.KissAs3Dm.suite
     override public function run():void
     {
       runWidgetTests();
+      runScrollInsetsTests();
       runUnknownWidgetTests();
       closeConnectionsOfTheWidgets();
     }
@@ -117,6 +120,63 @@ package com.kisscodesystems.KissAs3Dm.suite
       }
       assertEquals("this application holds the very widgets it has been started with"
         , numOfWidgetsAtTheStart, getNumOfAllWidgets());
+      headers.splice(0);
+    }
+    /**
+     * The side strips of the scrolls: every widget made short enough to be scrolled
+     * vertically keeps the room of the left and the right strips around the content
+     * scrolled (the edge insets of BaseScroll), and lays its elements out to the width
+     * left between them, so no element stands under a strip and nothing is scrolled
+     * horizontally. The scrolls checked are the ones of the contents of a widget and the
+     * one of the content of the rows of a property widget, the one its rows walk in.
+     */
+    private function runScrollInsetsTests():void
+    {
+      const headers:Array = getEveryWidgetHeader();
+      var scrolled:int = 0;
+      for (var i:int = 0; i < headers.length; i++)
+      {
+        const header:String = String(headers[i]);
+        const openedByTheApplication:Boolean = header == EnumWidgetsDemo.WELCOME();
+        WidgetManagerDemo(application.getWidgetManager()).openWidget(header);
+        const widget:Widget = getWidgetByHeader(header);
+        if (widget == null)
+        {
+          continue;
+        }
+        const dw:int = widget.getDw();
+        const dh:int = widget.getDh();
+        const scrolls:Array = new Array();
+        for (var c:int = 0; widget.getBaseScroll(c) != null; c++)
+        {
+          scrolls.push(widget.getBaseScroll(c));
+        }
+        if (widget is PropertyWidget && PropertyWidget(widget).getRowsContent() != null)
+        {
+          scrolls.push(PropertyWidget(widget).getRowsContent().getBaseScroll());
+        }
+        widget.setDwh(dw, 240);
+        for (var s:int = 0; s < scrolls.length; s++)
+        {
+          const scroll:BaseScroll = BaseScroll(scrolls[s]);
+          if (!scroll.getEnabledVertical() || !scroll.getEdgeInsetsEnabled() || scroll.getMinCyContent() >= scroll.getMaxCyContent())
+          {
+            continue;
+          }
+          scrolled++;
+          assertTrue(header + " " + s + ": the strips keep their room", scroll.getEdgeInsetDw() > 0);
+          assertFalse(header + " " + s + ": nothing is scrolled horizontally", scroll.getMinCxContent() < scroll.getMaxCxContent());
+        }
+        if (openedByTheApplication)
+        {
+          widget.setDwh(dw, dh);
+        }
+        else
+        {
+          application.closeWidget(widget);
+        }
+      }
+      assertTrue("the short widgets are scrolled: " + scrolled, scrolled >= 20);
       headers.splice(0);
     }
     /**

@@ -12,11 +12,12 @@
  * The widget of the TextInput component of the framework.
  *
  * MAIN FEATURES:
- * - one line of editable text with a hint, a delete button and a list of hits
+ * - one line of editable text with a hint, a delete button and a list of hits, and an
+ *   icon or an emoji in front of it
  * - the example input stands at the top of the content of this widget and every property
  *   of it can be changed right under it
- * - the rows of the text, of the typing and of the auto completion are built here, every
- *   other one comes from the PropertyWidget base class
+ * - the rows of the text, of the leading icon or emoji, of the typing and of the auto
+ *   completion are built here, every other one comes from the PropertyWidget base class
  * - the width of that input comes from the outside and its height from its own text
  *   field, so it has a row of a width and no row of a height at all
  * - the row of the dimensions of the base class demonstrates a call doing nothing there:
@@ -30,10 +31,12 @@
  */
 package com.kisscodesystems.KissAs3Dm.widget
 {
+  import com.kisscodesystems.KissAs3Dm.enum.EnumEmojisDemo;
   import com.kisscodesystems.KissAs3Dm.enum.EnumIconsDemo;
   import com.kisscodesystems.KissAs3Dm.enum.EnumTextKeysDemo;
   import com.kisscodesystems.KissAs3Dm.enum.EnumWidgetsDemo;
   import com.kisscodesystems.KissAs3Fw.Application;
+  import com.kisscodesystems.KissAs3Fw.enum.EnumEmojis;
   import com.kisscodesystems.KissAs3Fw.enum.EnumEvents;
   import com.kisscodesystems.KissAs3Fw.ui.ButtonLink;
   import com.kisscodesystems.KissAs3Fw.ui.ListPicker;
@@ -75,6 +78,8 @@ package com.kisscodesystems.KissAs3Dm.widget
     // the elements changing the properties of that input
     private var labelOBJ:TextInput = null;
     private var hintOBJ:TextInput = null;
+    private var iconOBJ:ListPicker = null;
+    private var emojiOBJ:ListPicker = null;
     private var passwordOBJ:Switcher = null;
     private var toCaseOBJ:ButtonLink = null;
     private var restrictOBJ:ListPicker = null;
@@ -84,6 +89,9 @@ package com.kisscodesystems.KissAs3Dm.widget
     private var toFocusOBJ:ButtonLink = null;
     // the labels of the third column: the values the getters of that input answer
     private var textVAL:TextLabel = null;
+    private var iconVAL:TextLabel = null;
+    private var emojiVAL:TextLabel = null;
+    private var iconObjectVAL:TextLabel = null;
     private var longEnoughVAL:TextLabel = null;
     private var focusVAL:TextLabel = null;
     // The hint of that input, the dataset of its auto completion and the case call it has
@@ -108,14 +116,15 @@ package com.kisscodesystems.KissAs3Dm.widget
       infoCode = EnumTextKeysDemo.WIDGETINFO_TEXTINPUT();
       codeVarName = "textInput";
       iniSizeWidth = 770;
-      iniSizeHeight = 720;
+      iniSizeHeight = 800;
       application.trace("<" + this + " TextInputWidget> constructed.", 4);
     }
     /**
-     * Builds the example input of this widget: an empty one carrying the hint of the
-     * example and the dataset of the auto completion, so both of those features are seen
-     * from the very first moment. Its height is left alone on purpose: such an input takes
-     * it from its own text field and from the open list of the completion.
+     * Builds the example input of this widget: an empty one carrying an icon in front of
+     * it, the hint of the example and the dataset of the auto completion, so all of those
+     * features are seen from the very first moment. Its height is left alone on purpose:
+     * such an input takes it from its own text field and from the open list of the
+     * completion.
      */
     override protected function createExampleElement():void
     {
@@ -124,20 +133,22 @@ package com.kisscodesystems.KissAs3Dm.widget
       exampleTextInput = new TextInput(application);
       setExampleElement(exampleTextInput);
       exampleTextInput.setDw(exampleDw);
+      exampleTextInput.setIcon(EnumIconsDemo.textinput());
       hintText = EnumTextKeysDemo.WIDGET_EXAMPLE_HINT();
       exampleTextInput.setHint(hintText);
       autoCompleteText = autoCompleteELEMENTS;
       exampleTextInput.addAutoCompleteElements(autoCompleteText, autoCompleteSEPARATOR);
     }
     /**
-     * Builds every row of this widget: the ones of the text, of the typing and of the auto
-     * completion, and the ones the base class of it holds.
+     * Builds every row of this widget: the ones of the text, of the leading icon or emoji,
+     * of the typing and of the auto completion, and the ones the base class of it holds.
      */
     override protected function createRows():void
     {
       application.trace("<" + this + " TextInputWidget createRows> called.", 4);
       super.createRows();
       createTextRows();
+      createIconRows();
       createTypingRows();
       createCompletionRows();
       createWidthRow(widthMIN, widthMAX, widthINC);
@@ -167,6 +178,8 @@ package com.kisscodesystems.KissAs3Dm.widget
       exampleTextInput.addEventListener(FocusEvent.FOCUS_OUT, exampleTextInputFollowed);
       labelOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CHANGED(), labelChanged);
       hintOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CHANGED(), hintChanged);
+      iconOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CHANGED(), iconChanged);
+      emojiOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CHANGED(), emojiChanged);
       passwordOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CHANGED(), passwordChanged);
       toCaseOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CLICK(), toCaseClick);
       restrictOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CHANGED(), restrictChanged);
@@ -183,6 +196,10 @@ package com.kisscodesystems.KissAs3Dm.widget
       application.trace("<" + this + " TextInputWidget displayEveryCurrentValue> called.", 4);
       super.displayEveryCurrentValue();
       textVAL.setLabel(getShortTextOrNone(exampleTextInput.getText()));
+      iconVAL.setLabel(getTextOrNone(exampleTextInput.getIconType()));
+      emojiVAL.setLabel(getTextOrNone(exampleTextInput.getEmojiType()));
+      iconObjectVAL.setLabel(exampleTextInput.getIcon() == null
+        ? EnumTextKeysDemo.WIDGET_VALUE_NONE() : "" + exampleTextInput.getIcon().getIconSize());
       longEnoughVAL.setLabel(getYesNoKey(exampleTextInput.getTextIsAtLeastLength()));
       focusVAL.setLabel(getYesNoKey(exampleTextInput.isInFocus()));
     }
@@ -205,6 +222,15 @@ package com.kisscodesystems.KissAs3Dm.widget
       if (hintText != "")
       {
         code += codeVarName + ".setHint(" + getHintCode(imports) + ");\n";
+      }
+      if (exampleTextInput.getIconType() != "")
+      {
+        pushImport(imports, "com.kisscodesystems.KissAs3Dm.enum.EnumIconsDemo");
+        code += codeVarName + ".setIcon(EnumIconsDemo." + exampleTextInput.getIconType() + "());\n";
+      }
+      if (exampleTextInput.getEmojiType() != "")
+      {
+        code += codeVarName + ".setEmoji(" + getEmojiCode(exampleTextInput.getEmojiType(), imports) + ");\n";
       }
       if (passwordOBJ.getOn())
       {
@@ -256,6 +282,37 @@ package com.kisscodesystems.KissAs3Dm.widget
       cellIndex = createRow(EnumTextKeysDemo.WIDGET_PROP_HINT());
       hintOBJ = createTextInput(cellIndex + 1);
       hintOBJ.setLabel(hintText);
+    }
+    /**
+     * Builds the rows of the leading slot of the example input: the icon, the emoji and
+     * the icon object holding either of them. The two pickers exclude each other the very
+     * way the icon and the emoji of that slot do, and the icon object is one of that input
+     * itself, so its row has nothing to change it with.
+     */
+    private function createIconRows():void
+    {
+      application.trace("<" + this + " TextInputWidget createIconRows> called.", 4);
+      const noneKey:String = EnumTextKeysDemo.WIDGET_VALUE_NONE();
+      var cellIndex:int = createRow(EnumTextKeysDemo.WIDGET_PROP_ICON());
+      iconOBJ = createListPicker(cellIndex + 1
+          , [noneKey, EnumIconsDemo.textinput(), EnumIconsDemo.camera(), EnumIconsDemo.board()
+            , EnumIconsDemo.widget(), EnumIconsDemo.application()]
+          , ["", EnumIconsDemo.textinput(), EnumIconsDemo.camera(), EnumIconsDemo.board()
+            , EnumIconsDemo.widget(), EnumIconsDemo.application()]
+          , [null, EnumIconsDemo.textinput(), EnumIconsDemo.camera(), EnumIconsDemo.board()
+            , EnumIconsDemo.widget(), EnumIconsDemo.application()]);
+      iconOBJ.setSelectedIndex(1, false);
+      iconVAL = createValueLabel(cellIndex + 2);
+      cellIndex = createRow(EnumTextKeysDemo.WIDGET_PROP_EMOJI());
+      emojiOBJ = createListPicker(cellIndex + 1
+          , [noneKey, EnumEmojisDemo.demo(), EnumEmojis.hands_thumbsup(), EnumEmojis.hands_clap()
+            , EnumEmojis.hearts_heart(), EnumEmojis.smileys_blush()]
+          , ["", EnumEmojisDemo.demo(), EnumEmojis.hands_thumbsup(), EnumEmojis.hands_clap()
+            , EnumEmojis.hearts_heart(), EnumEmojis.smileys_blush()]);
+      emojiOBJ.setSelectedIndex(0, false);
+      emojiVAL = createValueLabel(cellIndex + 2);
+      cellIndex = createRow(EnumTextKeysDemo.WIDGET_PROP_ICON_OBJECT());
+      iconObjectVAL = createValueLabel(cellIndex + 2);
     }
     /**
      * Builds the rows of the typing of the example input: the password flag, the upper
@@ -370,6 +427,55 @@ package com.kisscodesystems.KissAs3Dm.widget
       {
         exampleTextInput.setHint(hintText);
       }
+      displayEveryCurrentValue();
+    }
+    /**
+     * Gives the picked icon to the example input, or frees the leading slot of it up when
+     * the empty item has been picked. An icon and an emoji are exclusive to each other in
+     * that slot, so the picker of the emojis is taken back to its empty item as well.
+     * @param e the changed event of the picker of the icons
+     */
+    private function iconChanged(e:Event):void
+    {
+      application.trace("<" + this + " TextInputWidget iconChanged> called.", 4);
+      application.trace("<" + this + " TextInputWidget iconChanged> e: " + e, 3);
+      const iconType:String = iconOBJ.getSelectedValue();
+      if (iconType == "")
+      {
+        exampleTextInput.destIcon();
+      }
+      else
+      {
+        exampleTextInput.setIcon(iconType);
+      }
+      // an icon of that slot drops the emoji standing in it, and the empty item frees
+      // that slot up as a whole, so the picker of the emojis is empty either way
+      emojiOBJ.setSelectedIndex(0, false);
+      displayEveryCurrentValue();
+    }
+    /**
+     * Gives the picked emoji to the example input, or frees the leading slot of it up
+     * when the empty item has been picked. An emoji and an icon are exclusive to each
+     * other in that slot, so the picker of the icons is taken back to its empty item as
+     * well.
+     * @param e the changed event of the picker of the emojis
+     */
+    private function emojiChanged(e:Event):void
+    {
+      application.trace("<" + this + " TextInputWidget emojiChanged> called.", 4);
+      application.trace("<" + this + " TextInputWidget emojiChanged> e: " + e, 3);
+      const emojiType:String = emojiOBJ.getSelectedValue();
+      if (emojiType == "")
+      {
+        exampleTextInput.destIcon();
+      }
+      else
+      {
+        exampleTextInput.setEmoji(emojiType);
+      }
+      // an emoji of that slot drops the icon standing in it, and the empty item frees
+      // that slot up as a whole, so the picker of the icons is empty either way
+      iconOBJ.setSelectedIndex(0, false);
       displayEveryCurrentValue();
     }
     /**
@@ -516,6 +622,8 @@ package com.kisscodesystems.KissAs3Dm.widget
       exampleTextInput = null;
       labelOBJ = null;
       hintOBJ = null;
+      iconOBJ = null;
+      emojiOBJ = null;
       passwordOBJ = null;
       toCaseOBJ = null;
       restrictOBJ = null;
@@ -524,6 +632,9 @@ package com.kisscodesystems.KissAs3Dm.widget
       autoCompleteOBJ = null;
       toFocusOBJ = null;
       textVAL = null;
+      iconVAL = null;
+      emojiVAL = null;
+      iconObjectVAL = null;
       longEnoughVAL = null;
       focusVAL = null;
       hintText = null;

@@ -8,7 +8,7 @@
     <content>QuickUIUnitTestDemo.swf</content>
     <visible>true</visible>
     <!-- the very window the reference application is built and tested in -->
-    <width>1682</width>
+    <width>1840</width>
     <height>1000</height>
   </initialWindow>
 </application>

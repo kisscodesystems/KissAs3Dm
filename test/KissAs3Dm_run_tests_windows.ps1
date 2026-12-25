@@ -33,7 +33,7 @@ $root = (Get-Location).Path
 # otherwise it comes from .AIRSDK_HOME of the project root, and it is asked for
 # once when there is no value stored there yet. See .\read_setting.ps1.
 . (Join-Path $root 'read_setting.ps1')
-$airsdk = if ($env:AIRSDK) { $env:AIRSDK } else { Read-Setting 'AIRSDK_HOME' 'the folder of the air sdk, for example C:\AIRSDK_51.2.1' }
+$airsdk = if ($env:AIRSDK) { $env:AIRSDK } else { Read-Setting 'AIRSDK_HOME' 'the folder of the air sdk, for example C:\AIR_SDK_51.4.1' }
 # The framework the demo applications are built on is a project of its own,
 # checked out next to this one: .KISSAS3FW_SRC points at the src folder of that
 # checkout. It is asked for once, the same way the build asks for it.
@@ -133,7 +133,7 @@ function Invoke-TestApplication
 # descriptors of these two runs in the test folder.
 Invoke-TestApplication -ClassName 'ApplicationUnitTestDemo' -Width 1600 -Height 1000 `
   -ResultFileName 'KissAs3Dm-results.txt' -DescriptorName 'KissAs3Dm-app.xml'
-Invoke-TestApplication -ClassName 'QuickUIUnitTestDemo' -Width 1682 -Height 1000 `
+Invoke-TestApplication -ClassName 'QuickUIUnitTestDemo' -Width 1840 -Height 1000 `
   -ResultFileName 'KissAs3DmQuickUI-results.txt' -DescriptorName 'KissAs3DmQuickUI-app.xml'
 
 exit $firstExitCode

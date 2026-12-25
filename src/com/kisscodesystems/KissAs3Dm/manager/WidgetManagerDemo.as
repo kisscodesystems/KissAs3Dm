@@ -27,6 +27,7 @@ package com.kisscodesystems.KissAs3Dm.manager
   import com.kisscodesystems.KissAs3Dm.widget.ApplicationWidget;
   import com.kisscodesystems.KissAs3Dm.widget.BoardWidget;
   import com.kisscodesystems.KissAs3Dm.widget.ButtonBarWidget;
+  import com.kisscodesystems.KissAs3Dm.widget.ButtonFileWidget;
   import com.kisscodesystems.KissAs3Dm.widget.ButtonLinkWidget;
   import com.kisscodesystems.KissAs3Dm.widget.ButtonTextWidget;
   import com.kisscodesystems.KissAs3Dm.widget.CameraWidget;
@@ -34,6 +35,7 @@ package com.kisscodesystems.KissAs3Dm.manager
   import com.kisscodesystems.KissAs3Dm.widget.ColorPickerWidget;
   import com.kisscodesystems.KissAs3Dm.widget.ContentMultipleWidget;
   import com.kisscodesystems.KissAs3Dm.widget.ContentSingleWidget;
+  import com.kisscodesystems.KissAs3Dm.widget.CountryWidget;
   import com.kisscodesystems.KissAs3Dm.widget.DatePanelWidget;
   import com.kisscodesystems.KissAs3Dm.widget.DatePickerWidget;
   import com.kisscodesystems.KissAs3Dm.widget.IconWidget;
@@ -50,6 +52,7 @@ package com.kisscodesystems.KissAs3Dm.manager
   import com.kisscodesystems.KissAs3Dm.widget.TextBoxWidget;
   import com.kisscodesystems.KissAs3Dm.widget.TextInputWidget;
   import com.kisscodesystems.KissAs3Dm.widget.TextLabelWidget;
+  import com.kisscodesystems.KissAs3Dm.widget.ToastManagerWidget;
   import com.kisscodesystems.KissAs3Dm.widget.UrlRequestWidget;
   import com.kisscodesystems.KissAs3Dm.widget.VideoPlayerWidget;
   import com.kisscodesystems.KissAs3Dm.widget.WatchWidget;
@@ -206,12 +209,14 @@ package com.kisscodesystems.KissAs3Dm.manager
       widgetClasses[EnumWidgetsDemo.BUTTONLINK()] = ButtonLinkWidget;
       widgetClasses[EnumWidgetsDemo.BUTTONBAR()] = ButtonBarWidget;
       widgetClasses[EnumWidgetsDemo.SWITCHER()] = SwitcherWidget;
+      widgetClasses[EnumWidgetsDemo.BUTTONFILE()] = ButtonFileWidget;
       widgetClasses[EnumWidgetsDemo.COLORPICKER()] = ColorPickerWidget;
       widgetClasses[EnumWidgetsDemo.COLORPANEL()] = ColorPanelWidget;
       widgetClasses[EnumWidgetsDemo.DATEPICKER()] = DatePickerWidget;
       widgetClasses[EnumWidgetsDemo.DATEPANEL()] = DatePanelWidget;
       widgetClasses[EnumWidgetsDemo.LISTPICKER()] = ListPickerWidget;
       widgetClasses[EnumWidgetsDemo.LISTPANEL()] = ListPanelWidget;
+      widgetClasses[EnumWidgetsDemo.COUNTRY()] = CountryWidget;
       widgetClasses[EnumWidgetsDemo.CONTENTSINGLE()] = ContentSingleWidget;
       widgetClasses[EnumWidgetsDemo.CONTENTMULTIPLE()] = ContentMultipleWidget;
       widgetClasses[EnumWidgetsDemo.MORE()] = MoreWidget;
@@ -227,6 +232,7 @@ package com.kisscodesystems.KissAs3Dm.manager
       widgetClasses[EnumWidgetsDemo.RATER()] = RaterWidget;
       widgetClasses[EnumWidgetsDemo.POTMETER()] = PotmeterWidget;
       widgetClasses[EnumWidgetsDemo.XMLLISTER()] = XmlListerWidget;
+      widgetClasses[EnumWidgetsDemo.TOASTMANAGER()] = ToastManagerWidget;
       widgetClasses[EnumWidgetsDemo.URLREQUEST()] = UrlRequestWidget;
       widgetClasses[EnumWidgetsDemo.NETCONNECTION()] = NetConnectionWidget;
     }

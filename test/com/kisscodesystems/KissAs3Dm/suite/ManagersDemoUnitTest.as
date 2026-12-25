@@ -41,6 +41,7 @@ package com.kisscodesystems.KissAs3Dm.suite
   import com.kisscodesystems.KissAs3Dm.manager.UrlRequestManagerDemo;
   import com.kisscodesystems.KissAs3Dm.manager.WidgetManagerDemo;
   import com.kisscodesystems.KissAs3Fw.Application;
+  import com.kisscodesystems.KissAs3Fw.enum.EnumAppEnvs;
   import com.kisscodesystems.KissAs3Fw.enum.EnumEmojis;
   import com.kisscodesystems.KissAs3Fw.enum.EnumIcons;
   import com.kisscodesystems.KissAs3Fw.enum.EnumSounds;
@@ -256,6 +257,18 @@ package com.kisscodesystems.KissAs3Dm.suite
       // the manager of the running application holds the very same servers
       assertEquals("the number of the servers of the running application"
         , SERVER_KEYS.length, application.getServerManager().getServerCount());
+      // the environment of the application picks the machines: app1 and app2 in
+      // production, app1tst and app2tst in test, app1dev and app2dev in development
+      assertEquals("the servers of a production application", ""
+        , ServerManagerDemo.serverEnvOfAppEnv(EnumAppEnvs.appEnvPrd()));
+      assertEquals("the servers of a test application", "tst"
+        , ServerManagerDemo.serverEnvOfAppEnv(EnumAppEnvs.appEnvTst()));
+      assertEquals("the servers of a development application", "dev"
+        , ServerManagerDemo.serverEnvOfAppEnv(EnumAppEnvs.appEnvDev()));
+      assertEquals("the servers of an application of an unknown environment", ""
+        , ServerManagerDemo.serverEnvOfAppEnv("utUnknownEnv"));
+      assertEquals("the servers of an application of no environment", ""
+        , ServerManagerDemo.serverEnvOfAppEnv(null));
     }
     /**
      * The two request managers of this application: both of them build the urls of their

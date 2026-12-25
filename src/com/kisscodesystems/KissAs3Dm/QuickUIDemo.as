@@ -25,6 +25,8 @@
  *   project starts with: the components stand on hand written coordinates here
  * - the tracing is switched off while the components are built and it is switched
  *   back on at the end, otherwise the log of one single frame would be unreadable
+ * - a closable toast message of the ToastManager greets the one opening it, in the right
+ *   bottom corner, over every component
  */
 package com.kisscodesystems.KissAs3Dm
 {
@@ -54,9 +56,11 @@ package com.kisscodesystems.KissAs3Dm
   import com.kisscodesystems.KissAs3Fw.enum.EnumOrientations;
   import com.kisscodesystems.KissAs3Fw.enum.EnumSounds;
   import com.kisscodesystems.KissAs3Fw.enum.EnumTextKeys;
+  import com.kisscodesystems.KissAs3Fw.enum.EnumToastTypes;
   import com.kisscodesystems.KissAs3Fw.enum.EnumTextTypes;
   import com.kisscodesystems.KissAs3Fw.enum.EnumWidgetModes;
   import com.kisscodesystems.KissAs3Fw.ui.Board;
+  import com.kisscodesystems.KissAs3Fw.ui.ButtonFile;
   import com.kisscodesystems.KissAs3Fw.ui.ButtonBar;
   import com.kisscodesystems.KissAs3Fw.ui.ButtonLink;
   import com.kisscodesystems.KissAs3Fw.ui.ButtonText;
@@ -65,6 +69,7 @@ package com.kisscodesystems.KissAs3Dm
   import com.kisscodesystems.KissAs3Fw.ui.ColorPicker;
   import com.kisscodesystems.KissAs3Fw.ui.ContentMultiple;
   import com.kisscodesystems.KissAs3Fw.ui.ContentSingle;
+  import com.kisscodesystems.KissAs3Fw.ui.Country;
   import com.kisscodesystems.KissAs3Fw.ui.DatePanel;
   import com.kisscodesystems.KissAs3Fw.ui.DatePicker;
   import com.kisscodesystems.KissAs3Fw.ui.Icon;
@@ -86,6 +91,7 @@ package com.kisscodesystems.KissAs3Dm
   import com.kisscodesystems.KissAs3Fw.ui.XmlLister;
   import flash.display.BitmapData;
   import flash.events.Event;
+  import flash.filesystem.File;
   import flash.utils.ByteArray;
   public class QuickUIDemo extends Application
   {
@@ -145,9 +151,11 @@ package com.kisscodesystems.KissAs3Dm
     private var rater:Rater = null;
     private var potmeter:Potmeter = null;
     private var datePicker:DatePicker = null;
+    private var country:Country = null;
     private var xmlLister:XmlLister = null;
     private var datePanel:DatePanel = null;
     private var board:Board = null;
+    private var buttonFile:ButtonFile = null;
     // the sample items of the two list objects, they are built once and shared by both
     private var listSampleLabels:Array = null;
     private var listSampleValues:Array = null;
@@ -314,6 +322,8 @@ package com.kisscodesystems.KissAs3Dm
       createRater();
       createPotmeter();
       createDatePicker();
+      // the country picker stands under the date picker, as wide as the date picker
+      createCountry();
       createXmlLister();
       // these three take their positions from the objects above: the camera stands under
       // the watch, the player under the label that can be reacted to and the picture next
@@ -326,6 +336,8 @@ package com.kisscodesystems.KissAs3Dm
       createTextInput();
       createDatePanel();
       createBoard();
+      createButtonFile();
+      createToast();
       setTraceLevel(0);
     }
     /**
@@ -601,6 +613,12 @@ package com.kisscodesystems.KissAs3Dm
       textInput.clearHint();
       textInput.setHint("My very and very long hint..");
       textInput.setLabel("Example text");
+      textInput.setEmoji(EnumEmojis.hands_thumbsup());
+      const textInputEmojiType:String = textInput.getEmojiType();
+      textInput.destIcon();
+      textInput.setIcon(EnumIconsDemo.textinput());
+      const textInputIcon:Icon = textInput.getIcon();
+      const textInputIconType:String = textInput.getIconType();
       textInput.setDisplayAsPassword(true);
       textInput.toFocus();
       const textInputInFocus:Boolean = textInput.isInFocus();
@@ -892,20 +910,21 @@ package com.kisscodesystems.KissAs3Dm
       // as BaseSprite
       videoPlayer.setCx(10);
       videoPlayer.setCy(10);
-      videoPlayer.setCxy(textLabelWithReact.getCx() - 30, textLabelWithReact.getCy(true, true));
-      // the dimensions given to a player are the box the picture is drawn inside, and this
-      // box reaches almost to the beginning of the widget standing on the right of it: one
-      // margin of the application is the only thing that is left between the two of them.
-      // Every sample chapter above is a widescreen one, so the box is as high as such a
-      // picture needs to fill that whole width: a picture is shrunk into its box keeping
-      // its own aspect ratio, so a box that is too low leaves it narrower than that box is
-      const videoPlayerFrameDelta:int = getDynamicsConfig().getAppPadding();
-      const videoPlayerBoxDwToSet:int = widget.getCx()
-          - getDynamicsConfig().getAppMargin() - videoPlayer.getCx();
-      const videoPlayerBoxDhToSet:int = 2 * videoPlayerFrameDelta
-          + int((videoPlayerBoxDwToSet - 2 * videoPlayerFrameDelta) * 9 / 16);
+      videoPlayer.setCxy(textLabelWithReact.getCx() - 60, textLabelWithReact.getCy(true, true));
+      // the dimensions given to a player are the box the picture is drawn inside. A box this
+      // small is narrower than the line the controls of the player need, so the player
+      // stands with the narrowest width it can have after these two
       videoPlayer.setDw(310);
       videoPlayer.setDh(220);
+      // the box of the player is 20 pixels wider than that narrowest width, and it ends just
+      // before the widget standing on the right of it. Every sample chapter above is a
+      // widescreen one, so the box is as high as such a picture needs to fill that whole
+      // width: a picture is shrunk into its box keeping its own aspect ratio, so a box that
+      // is too low leaves it narrower than that box is
+      const videoPlayerFrameDelta:int = getDynamicsConfig().getAppPadding();
+      const videoPlayerBoxDwToSet:int = videoPlayer.getDw() + 20;
+      const videoPlayerBoxDhToSet:int = 2 * videoPlayerFrameDelta
+          + int((videoPlayerBoxDwToSet - 2 * videoPlayerFrameDelta) * 9 / 16);
       videoPlayer.setDwh(videoPlayerBoxDwToSet, videoPlayerBoxDhToSet);
       const videoPlayerBoxDw:int = videoPlayer.getBoxDw();
       const videoPlayerBoxDh:int = videoPlayer.getBoxDh();
@@ -1865,13 +1884,21 @@ package com.kisscodesystems.KissAs3Dm
       application.trace("<QuickUIDemo createTextLabelWithReact> called.", 4);
       textLabelWithReact = new TextLabel(this);
       addChild(textLabelWithReact);
-      textLabelWithReact.setCxy(colorPicker.getCx(true, true), colorPicker.getCy(false, false, true));
+      // the label carries the padding of the application, so its text is in one line with
+      // the text of the picker standing next to it
+      textLabelWithReact.setCxy(colorPicker.getCx(true, true), colorPicker.getCy());
       textLabelWithReact.setLabel(EnumTextKeysDemo.COMPONENTS_USAGE());
       textLabelWithReact.setMaxWidth(200, true);
       // as BaseReact: the emojis can be stuck onto this label as soon as this is on
       textLabelWithReact.setReactEnabled(true);
       const textLabelWithReactEnabled:Boolean = textLabelWithReact.getReactEnabled();
       textLabelWithReact.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CHANGED(), textLabelWithReactChanged);
+      // the panel of the color picker opens to the right, right onto this label, so this
+      // label steps out of the way of it and it comes back as soon as that panel is gone.
+      // The color picker is listened to here and not where it is created, because this label
+      // is created after it and it has to be there when the listeners are registered
+      colorPicker.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_OPENED(), hideTextLabelWithReact);
+      colorPicker.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CLOSED(), showTextLabelWithReact);
       // two hits of two other users, the way they are loaded back from a server
       textLabelWithReact.addHit("anna", EnumEmojis.hands_thumbsup(), new Date());
       textLabelWithReact.addHit("bela", EnumEmojis.hands_thumbsup(), new Date());
@@ -1916,6 +1943,28 @@ package com.kisscodesystems.KissAs3Dm
       application.trace("<QuickUIDemo textLabelWithReactChanged> the hit emojis: " + textLabelWithReact.getEmojiTypesByHits(), 3);
     }
     /**
+     * Hides the TextLabel object with the reactions: the panel of the color picker has been
+     * opened onto it.
+     * @param e the opened event of the color picker
+     */
+    private function hideTextLabelWithReact(e:Event):void
+    {
+      application.trace("<QuickUIDemo hideTextLabelWithReact> called.", 4);
+      application.trace("<QuickUIDemo hideTextLabelWithReact> e: " + e, 3);
+      textLabelWithReact.setSpriteVisible(false);
+    }
+    /**
+     * Displays the TextLabel object with the reactions again: the panel of the color picker
+     * is gone.
+     * @param e the closed event of the color picker
+     */
+    private function showTextLabelWithReact(e:Event):void
+    {
+      application.trace("<QuickUIDemo showTextLabelWithReact> called.", 4);
+      application.trace("<QuickUIDemo showTextLabelWithReact> e: " + e, 3);
+      textLabelWithReact.setSpriteVisible(true);
+    }
+    /**
      * Builds and exercises the ColorPanel object: every method of it is called at least once.
      */
     private function createColorPanel():void
@@ -1926,7 +1975,7 @@ package com.kisscodesystems.KissAs3Dm
       // as BaseSprite
       colorPanel.setCx(10);
       colorPanel.setCy(10);
-      colorPanel.setCxy(listPicker.getCx(), listPicker.getCy(true, true) + 66);
+      colorPanel.setCxy(listPicker.getCx(), listPicker.getCy(true, true) + 81);
       colorPanel.setDw(100); // do nothing, the size of the color squares gives the width
       colorPanel.setDh(100); // do nothing, the size of the color squares gives the height
       colorPanel.setDwh(100, 100); // do nothing at all
@@ -2269,6 +2318,88 @@ package com.kisscodesystems.KissAs3Dm
       application.trace("<QuickUIDemo createDatePicker> datePickerH: " + datePicker.getDh(), 3);
     }
     /**
+     * Builds and exercises the Country object: every method of it is called at least once.
+     * It stands under the date picker, one margin away from it, in the width of that date
+     * picker, so it stays out of the column of the lister of the xml standing next to them,
+     * and it is hidden while the panel of that date picker is open above it.
+     */
+    private function createCountry():void
+    {
+      application.trace("<QuickUIDemo createCountry> called.", 4);
+      country = new Country(this);
+      addChild(country);
+      // as BaseSprite
+      country.setCx(10);
+      country.setCy(10);
+      country.setCxy(datePicker.getCx(), datePicker.getCy(true, true));
+      country.setDh(100); // do nothing, the label or the open list gives the height
+      country.setDwh(100, 100); // do nothing, only the width would be taken
+      country.setDw(datePicker.getDw());
+      country.updateCxy();
+      country.setValue(41);
+      application.trace("<QuickUIDemo createCountry> countryValue: " + country.getValue(), 3);
+      country.setEnabled(true);
+      application.trace("<QuickUIDemo createCountry> countryEnabled: " + country.getEnabled(), 3);
+      country.toTheLowestDepth();
+      country.toTheHighestDepth();
+      country.setSpriteVisible(false);
+      country.setSpriteVisible(true);
+      country.setEventDispatcherObjectToThis();
+      country.toBeVisible();
+      country.setSoundTypeClick(EnumSounds.button());
+      country.setSoundTypeClick(null);
+      // as ListPicker: the items are the ones of the Country, so they are not given here
+      country.setAlwaysDispatchSelectedEvent(true);
+      country.setAlwaysDispatchSelectedEvent(false);
+      country.setNumOfElements(Country.NUM_OF_ELEMENTS_DEFAULT);
+      application.trace("<QuickUIDemo createCountry> countryIconsAsEmojis: " + country.getIconsAsEmojis(), 3);
+      application.trace("<QuickUIDemo createCountry> countryArrayLabels: " + country.getArrayLabels().length, 3);
+      application.trace("<QuickUIDemo createCountry> countryArrayValues: " + country.getArrayValues().length, 3);
+      application.trace("<QuickUIDemo createCountry> countryTextType: " + country.getTextType(), 3);
+      country.open();
+      application.trace("<QuickUIDemo createCountry> countryOpened: " + country.isOpened(), 3);
+      country.close();
+      application.trace("<QuickUIDemo createCountry> countryClosed: " + country.isOpened(), 3);
+      // as Country
+      application.trace("<QuickUIDemo createCountry> countryNames: " + Country.getCountryNames().length, 3);
+      application.trace("<QuickUIDemo createCountry> countryValueOfName: " + Country.getValueOfName("New Zealand"), 3);
+      application.trace("<QuickUIDemo createCountry> countryEmojiOfValue: " + Country.getEmojiOfValue("new_zealand"), 3);
+      country.setSelectedValue("hungary", false);
+      application.trace("<QuickUIDemo createCountry> countrySelectedIndex: " + country.getSelectedIndex(), 3);
+      application.trace("<QuickUIDemo createCountry> countrySelectedValue: " + country.getSelectedValue(), 3);
+      application.trace("<QuickUIDemo createCountry> countryText: " + country.getText(), 3);
+      country.clearSelectedIndex();
+      // the empty item is the one a fresh Country stands on, so it is handed back
+      country.setSelectedIndex(0, false);
+      country.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CHANGED(), countryChanged);
+      datePicker.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_OPENED(), hideCountry);
+      datePicker.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CLOSED(), showCountry);
+      application.trace("<QuickUIDemo createCountry> countryX: " + country.getCx(), 3);
+      application.trace("<QuickUIDemo createCountry> countryY: " + country.getCy(), 3);
+      application.trace("<QuickUIDemo createCountry> countryW: " + country.getDw(), 3);
+      application.trace("<QuickUIDemo createCountry> countryH: " + country.getDh(), 3);
+    }
+    /**
+     * Hides the Country object: the panel of the date picker has been opened above it.
+     * @param e the opened event of the date picker
+     */
+    private function hideCountry(e:Event):void
+    {
+      application.trace("<QuickUIDemo hideCountry> called.", 4);
+      application.trace("<QuickUIDemo hideCountry> e: " + e, 3);
+      country.setSpriteVisible(false);
+    }
+    /**
+     * Displays the Country object again: the panel of the date picker is gone.
+     * @param e the closed event of the date picker
+     */
+    private function showCountry(e:Event):void
+    {
+      application.trace("<QuickUIDemo showCountry> called.", 4);
+      application.trace("<QuickUIDemo showCountry> e: " + e, 3);
+      country.setSpriteVisible(true);
+    }
+    /**
      * Builds and exercises the XmlLister object: every method of it is called at least once.
      */
     private function createXmlLister():void
@@ -2397,9 +2528,14 @@ package com.kisscodesystems.KissAs3Dm
       application.trace("<QuickUIDemo createBoard> boardLabel: " + board.getLabel(), 3);
       // the drawable area of an empty board can be resized on its own, and the whole
       // board can be resized as well
-      board.setDwhContent(360, 170);
+      board.setDwhContent(360, 160);
       application.trace("<QuickUIDemo createBoard> boardDwContent: " + board.getDwContent(), 3);
       application.trace("<QuickUIDemo createBoard> boardDhContent: " + board.getDhContent(), 3);
+      // the board is as wide as the wider one of its toolbar and its drawable area (with the
+      // padding around it): the board is made 30 pixels wider here, and the drawable area
+      // takes that width along with it, so it is 390 x 160 pixels from now on
+      board.setDw(board.getDw() + 30);
+      application.trace("<QuickUIDemo createBoard> boardDw: " + board.getDw(), 3);
       application.trace("<QuickUIDemo createBoard> boardCanvasWidth: " + board.getCanvasWidth(), 3);
       application.trace("<QuickUIDemo createBoard> boardCanvasHeight: " + board.getCanvasHeight(), 3);
       board.setBackgroundRGBColor("EEEEDD");
@@ -2440,6 +2576,61 @@ package com.kisscodesystems.KissAs3Dm
       // created after it and it has to be there when the listeners are registered
       image.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_OPENED(), hideBoard);
       image.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CLOSED(), showBoard);
+    }
+    /**
+     * Builds and exercises the ButtonFile object: every method of it is called at least
+     * once. It stands next to the board, at the very same height: the list of the files
+     * opens downwards and to the right of it, so there is room for that list there.
+     */
+    private function createButtonFile():void
+    {
+      application.trace("<QuickUIDemo createButtonFile> called.", 4);
+      buttonFile = new ButtonFile(this);
+      addChild(buttonFile);
+      // as BaseSprite
+      buttonFile.setCxy(board.getCx(true, true), board.getCy());
+      buttonFile.updateCxy();
+      buttonFile.setValue(40);
+      application.trace("<QuickUIDemo createButtonFile> buttonFileValue: " + buttonFile.getValue(), 3);
+      buttonFile.setEnabled(true);
+      buttonFile.toTheLowestDepth();
+      buttonFile.toTheHighestDepth();
+      buttonFile.setSpriteVisible(false);
+      buttonFile.setSpriteVisible(true);
+      // as ButtonText: the label of it tells the state of the file, so this one does nothing
+      buttonFile.setLabel(EnumTextKeysDemo.WIDGET_EXAMPLE_TEXT());
+      application.trace("<QuickUIDemo createButtonFile> buttonFileLabel: " + buttonFile.getLabel(), 3);
+      // as ButtonFile
+      buttonFile.setFileFilters([ButtonFile.FILE_FILTER_ALL]);
+      application.trace("<QuickUIDemo createButtonFile> buttonFileFilters: " + buttonFile.getFileFilters().length, 3);
+      buttonFile.setStartDirectory(File.userDirectory);
+      application.trace("<QuickUIDemo createButtonFile> buttonFileStartDirectory: " + buttonFile.getStartDirectory().nativePath, 3);
+      buttonFile.setBrowseInApplication(false);
+      buttonFile.setBrowseInApplication(true);
+      application.trace("<QuickUIDemo createButtonFile> buttonFileBrowseInApplication: " + buttonFile.getBrowseInApplication(), 3);
+      // a file given from the outside does not have to exist: only its name is checked
+      buttonFile.setFile(File.userDirectory.resolvePath("quickui.txt"));
+      application.trace("<QuickUIDemo createButtonFile> buttonFileFileSelected: " + buttonFile.isFileSelected(), 3);
+      application.trace("<QuickUIDemo createButtonFile> buttonFileFile: " + buttonFile.getFile().name, 3);
+      buttonFile.upload(null);
+      application.trace("<QuickUIDemo createButtonFile> buttonFileUploadCompleteData: " + buttonFile.getUploadCompleteData(), 3);
+      buttonFile.destroyFile();
+      buttonFile.browse();
+      application.trace("<QuickUIDemo createButtonFile> buttonFileBrowsing: " + buttonFile.isBrowsing(), 3);
+      buttonFile.closeFileList();
+      application.trace("<QuickUIDemo createButtonFile> buttonFileX: " + buttonFile.getCx(), 3);
+      application.trace("<QuickUIDemo createButtonFile> buttonFileY: " + buttonFile.getCy(), 3);
+    }
+    /**
+     * Displays a closable toast message: one of a close timeout of zero, which stays until
+     * its close button is pressed. The manager puts it over every component of this
+     * application, into the right bottom corner.
+     */
+    private function createToast():void
+    {
+      application.trace("<QuickUIDemo createToast> called.", 4);
+      getToastManager().showToast(EnumTextKeysDemo.QUICKUI_TOAST(), EnumToastTypes.TOAST_INFO(), 0);
+      application.trace("<QuickUIDemo createToast> numOfToasts: " + getToastManager().getNumOfToasts(), 3);
     }
     /**
      * Hides the Board object: the emoji picker of the picture has been opened above it.
@@ -2596,6 +2787,16 @@ package com.kisscodesystems.KissAs3Dm
       application.trace("<QuickUIDemo datePickerChanged> called.", 4);
       application.trace("<QuickUIDemo datePickerChanged> e: " + e, 3);
       application.trace("<QuickUIDemo datePickerChanged> selectedDate: " + datePicker.getSelectedDate(), 3);
+    }
+    /**
+     * Another country has been picked on the country picker.
+     * @param e the event of that component
+     */
+    private function countryChanged(e:Event):void
+    {
+      application.trace("<QuickUIDemo countryChanged> called.", 4);
+      application.trace("<QuickUIDemo countryChanged> e: " + e, 3);
+      application.trace("<QuickUIDemo countryChanged> selectedValue: " + country.getSelectedValue(), 3);
     }
     /**
      * Another item has been picked on the lister of the xml.
@@ -2802,9 +3003,11 @@ package com.kisscodesystems.KissAs3Dm
       rater = null;
       potmeter = null;
       datePicker = null;
+      country = null;
       xmlLister = null;
       datePanel = null;
       board = null;
+      buttonFile = null;
       listSampleLabels = null;
       listSampleValues = null;
       listSampleIcons = null;

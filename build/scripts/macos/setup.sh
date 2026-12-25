@@ -10,7 +10,7 @@ KISSAS3FW_SRC=""
 LICENSE_FILE=""
 # For example
 # JAVA=/usr/bin/java
-# AIRSDK_HOME=/Users/myUser/AIRSDK_51.2.1
+# AIRSDK_HOME=/Users/myUser/AIR_SDK_51.4.1
 # KISSAS3FW_SRC=/Users/myUser/sources/KissAs3Fw/src
 # LICENSE_FILE=/opt/adt.lic
 
@@ -21,7 +21,7 @@ then
 fi
 if [[ $AIRSDK_HOME == "" ]]
 then
-  AIRSDK_HOME=$(read_setting AIRSDK_HOME "the folder of the air sdk, for example /Users/myUser/AIRSDK_51.2.1") || exit 2
+  AIRSDK_HOME=$(read_setting AIRSDK_HOME "the folder of the air sdk, for example /Users/myUser/AIR_SDK_51.4.1") || exit 2
 fi
 if [[ $KISSAS3FW_SRC == "" ]]
 then
@@ -53,7 +53,7 @@ case $AS3_CLASSNAME in
     SWF_WIDTH=1600
     ;;
   QuickUIDemo)
-    SWF_WIDTH=1682
+    SWF_WIDTH=1840
     ;;
   *)
     echo "There is no application called $AS3_CLASSNAME!"

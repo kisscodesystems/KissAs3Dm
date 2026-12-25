@@ -24,6 +24,8 @@
  *   are opened with
  * - createElements is the hook the extenders build the elements of their own in, and
  *   the label of the empty widget has to be dropped by the first one of them
+ * - the button bar of the contents is hidden: a widget having a second content leads
+ *   there and back by links of its own, so the content always takes the whole room
  */
 package com.kisscodesystems.KissAs3Dm.widget
 {
@@ -84,6 +86,7 @@ package com.kisscodesystems.KissAs3Dm.widget
       {
         setElementsFix(indexBasic, 0);
         setActiveContent(indexBasic);
+        setButtonBarVisible(false);
       }
       else
       {
