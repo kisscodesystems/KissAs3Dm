@@ -207,6 +207,13 @@ package com.kisscodesystems.KissAs3Dm.enum
       return "[WIDGETINFO_SWITCHER]";
     }
     /**
+     * Returns the text key of the WIDGETINFO_BUTTONFILE label.
+     */
+    public static function WIDGETINFO_BUTTONFILE():String
+    {
+      return "[WIDGETINFO_BUTTONFILE]";
+    }
+    /**
      * Returns the text key of the WIDGETINFO_COLORPICKER label.
      */
     public static function WIDGETINFO_COLORPICKER():String
@@ -240,6 +247,13 @@ package com.kisscodesystems.KissAs3Dm.enum
     public static function WIDGETINFO_LISTPICKER():String
     {
       return "[WIDGETINFO_LISTPICKER]";
+    }
+    /**
+     * Returns the text key of the WIDGETINFO_COUNTRY label.
+     */
+    public static function WIDGETINFO_COUNTRY():String
+    {
+      return "[WIDGETINFO_COUNTRY]";
     }
     /**
      * Returns the text key of the WIDGETINFO_LISTPANEL label.
@@ -368,6 +382,13 @@ package com.kisscodesystems.KissAs3Dm.enum
       return "[WIDGETINFO_NETCONNECTION]";
     }
     /**
+     * Returns the text key of the WIDGETINFO_TOASTMANAGER label.
+     */
+    public static function WIDGETINFO_TOASTMANAGER():String
+    {
+      return "[WIDGETINFO_TOASTMANAGER]";
+    }
+    /**
      * Returns the text key of the WIDGET_EXAMPLE_TEXT label.
      */
     public static function WIDGET_EXAMPLE_TEXT():String
@@ -380,6 +401,34 @@ package com.kisscodesystems.KissAs3Dm.enum
     public static function WIDGET_EXAMPLE_TEXT_LONG():String
     {
       return "[WIDGET_EXAMPLE_TEXT_LONG]";
+    }
+    /**
+     * Returns the text key of the WIDGET_TOAST_SAVED label.
+     */
+    public static function WIDGET_TOAST_SAVED():String
+    {
+      return "[WIDGET_TOAST_SAVED]";
+    }
+    /**
+     * Returns the text key of the WIDGET_TOAST_SLOW label.
+     */
+    public static function WIDGET_TOAST_SLOW():String
+    {
+      return "[WIDGET_TOAST_SLOW]";
+    }
+    /**
+     * Returns the text key of the WIDGET_TOAST_FAILED label.
+     */
+    public static function WIDGET_TOAST_FAILED():String
+    {
+      return "[WIDGET_TOAST_FAILED]";
+    }
+    /**
+     * Returns the text key of the QUICKUI_TOAST label.
+     */
+    public static function QUICKUI_TOAST():String
+    {
+      return "[QUICKUI_TOAST]";
     }
     /**
      * Returns the text key of the WIDGET_EXAMPLE_TEXT_HTML label.
@@ -1362,6 +1411,76 @@ package com.kisscodesystems.KissAs3Dm.enum
       return "[WIDGET_PROP_WATCH_FRAME_X]";
     }
     /**
+     * Returns the text key of the WIDGET_PROP_TOAST_MESSAGE_CODE label.
+     */
+    public static function WIDGET_PROP_TOAST_MESSAGE_CODE():String
+    {
+      return "[WIDGET_PROP_TOAST_MESSAGE_CODE]";
+    }
+    /**
+     * Returns the text key of the WIDGET_PROP_TOAST_MESSAGE_TYPE label.
+     */
+    public static function WIDGET_PROP_TOAST_MESSAGE_TYPE():String
+    {
+      return "[WIDGET_PROP_TOAST_MESSAGE_TYPE]";
+    }
+    /**
+     * Returns the text key of the WIDGET_PROP_TOAST_CLOSE_TIMEOUT label.
+     */
+    public static function WIDGET_PROP_TOAST_CLOSE_TIMEOUT():String
+    {
+      return "[WIDGET_PROP_TOAST_CLOSE_TIMEOUT]";
+    }
+    /**
+     * Returns the text key of the WIDGET_PROP_TOAST_CLOSE_BUTTON label.
+     */
+    public static function WIDGET_PROP_TOAST_CLOSE_BUTTON():String
+    {
+      return "[WIDGET_PROP_TOAST_CLOSE_BUTTON]";
+    }
+    /**
+     * Returns the text key of the WIDGET_PROP_TOAST_MANAGER label.
+     */
+    public static function WIDGET_PROP_TOAST_MANAGER():String
+    {
+      return "[WIDGET_PROP_TOAST_MANAGER]";
+    }
+    /**
+     * Returns the text key of the WIDGET_PROP_FILE_FILTERS label.
+     */
+    public static function WIDGET_PROP_FILE_FILTERS():String
+    {
+      return "[WIDGET_PROP_FILE_FILTERS]";
+    }
+    /**
+     * Returns the text key of the WIDGET_PROP_BROWSE_IN_APPLICATION label.
+     */
+    public static function WIDGET_PROP_BROWSE_IN_APPLICATION():String
+    {
+      return "[WIDGET_PROP_BROWSE_IN_APPLICATION]";
+    }
+    /**
+     * Returns the text key of the WIDGET_PROP_SELECTED_FILE label.
+     */
+    public static function WIDGET_PROP_SELECTED_FILE():String
+    {
+      return "[WIDGET_PROP_SELECTED_FILE]";
+    }
+    /**
+     * Returns the text key of the WIDGET_PROP_BROWSING label.
+     */
+    public static function WIDGET_PROP_BROWSING():String
+    {
+      return "[WIDGET_PROP_BROWSING]";
+    }
+    /**
+     * Returns the text key of the WIDGET_PROP_UPLOAD_ANSWER label.
+     */
+    public static function WIDGET_PROP_UPLOAD_ANSWER():String
+    {
+      return "[WIDGET_PROP_UPLOAD_ANSWER]";
+    }
+    /**
      * Returns the text key of the WIDGET_PROP_RATE label.
      */
     public static function WIDGET_PROP_RATE():String
@@ -2013,6 +2132,13 @@ package com.kisscodesystems.KissAs3Dm.enum
       return "[WIDGET_ACTION_SET_START_INDEX]";
     }
     /**
+     * Returns the text key of the WIDGET_ACTION_RANDOM_COUNTRY label.
+     */
+    public static function WIDGET_ACTION_RANDOM_COUNTRY():String
+    {
+      return "[WIDGET_ACTION_RANDOM_COUNTRY]";
+    }
+    /**
      * Returns the text key of the WIDGET_ACTION_REPOS_STATIC_CONTENT label.
      */
     public static function WIDGET_ACTION_REPOS_STATIC_CONTENT():String
@@ -2060,6 +2186,34 @@ package com.kisscodesystems.KissAs3Dm.enum
     public static function WIDGET_ACTION_OPEN():String
     {
       return "[WIDGET_ACTION_OPEN]";
+    }
+    /**
+     * Returns the text key of the WIDGET_ACTION_SHOW_TOAST label.
+     */
+    public static function WIDGET_ACTION_SHOW_TOAST():String
+    {
+      return "[WIDGET_ACTION_SHOW_TOAST]";
+    }
+    /**
+     * Returns the text key of the WIDGET_ACTION_CLOSE_ALL_TOASTS label.
+     */
+    public static function WIDGET_ACTION_CLOSE_ALL_TOASTS():String
+    {
+      return "[WIDGET_ACTION_CLOSE_ALL_TOASTS]";
+    }
+    /**
+     * Returns the text key of the WIDGET_ACTION_BROWSE label.
+     */
+    public static function WIDGET_ACTION_BROWSE():String
+    {
+      return "[WIDGET_ACTION_BROWSE]";
+    }
+    /**
+     * Returns the text key of the WIDGET_ACTION_CLOSE_FILE_LIST label.
+     */
+    public static function WIDGET_ACTION_CLOSE_FILE_LIST():String
+    {
+      return "[WIDGET_ACTION_CLOSE_FILE_LIST]";
     }
     /**
      * Returns the text key of the WIDGET_ACTION_CLOSE label.
@@ -2223,6 +2377,20 @@ package com.kisscodesystems.KissAs3Dm.enum
       return "[WIDGET_ACTION_COPY]";
     }
     /**
+     * Returns the text key of the WIDGET_ACTION_GET_CODE label.
+     */
+    public static function WIDGET_ACTION_GET_CODE():String
+    {
+      return "[WIDGET_ACTION_GET_CODE]";
+    }
+    /**
+     * Returns the text key of the WIDGET_ACTION_BACK label.
+     */
+    public static function WIDGET_ACTION_BACK():String
+    {
+      return "[WIDGET_ACTION_BACK]";
+    }
+    /**
      * Returns the text key of the WIDGET_CODE_COPIED label.
      */
     public static function WIDGET_CODE_COPIED():String
@@ -2284,6 +2452,27 @@ package com.kisscodesystems.KissAs3Dm.enum
     public static function WIDGET_WEB_NOTCONNECTED():String
     {
       return "[WIDGET_WEB_NOTCONNECTED]";
+    }
+    /**
+     * Returns the text key of the WIDGET_WEB_TOAST_CONNECTED label.
+     */
+    public static function WIDGET_WEB_TOAST_CONNECTED():String
+    {
+      return "[WIDGET_WEB_TOAST_CONNECTED]";
+    }
+    /**
+     * Returns the text key of the WIDGET_WEB_TOAST_DISCONNECTED label.
+     */
+    public static function WIDGET_WEB_TOAST_DISCONNECTED():String
+    {
+      return "[WIDGET_WEB_TOAST_DISCONNECTED]";
+    }
+    /**
+     * Returns the text key of the WIDGET_WEB_TOAST_CLOSED_BY_SERVER label.
+     */
+    public static function WIDGET_WEB_TOAST_CLOSED_BY_SERVER():String
+    {
+      return "[WIDGET_WEB_TOAST_CLOSED_BY_SERVER]";
     }
     /**
      * Returns the text key of the WIDGET_WEB_SERVER label.

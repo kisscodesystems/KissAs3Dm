@@ -24,6 +24,9 @@
  *   times as it is pressed
  * - that button is switched on by the very connection: it can not be pressed while
  *   there is no connection at all to call anything on
+ * - the standing connection and the closing of it are told by a toast of the ToastManager
+ *   as well, the way the mycoli application tells them: an information when it stands, an
+ *   information when this widget closes it and a warning when the server closes it
  */
 package com.kisscodesystems.KissAs3Dm.widget
 {
@@ -32,6 +35,7 @@ package com.kisscodesystems.KissAs3Dm.widget
   import com.kisscodesystems.KissAs3Dm.manager.NetConnectionManagerDemo;
   import com.kisscodesystems.KissAs3Fw.Application;
   import com.kisscodesystems.KissAs3Fw.enum.EnumIcons;
+  import com.kisscodesystems.KissAs3Fw.enum.EnumToastTypes;
   import com.kisscodesystems.KissAs3Fw.ui.TextLabel;
   import flash.events.Event;
   import flash.events.NetStatusEvent;
@@ -191,15 +195,24 @@ package com.kisscodesystems.KissAs3Dm.widget
     /**
      * Closes the connection of this widget: the manager closes every connection of the
      * group and then the two handlers below are taken away from them, so nothing of this
-     * widget can be reached on them any more.
+     * widget can be reached on them any more. A connection that has been standing is told
+     * to be closed by a toast: the manager takes the handlers of a connection away before
+     * it closes it, so no status of that closing ever arrives at this widget.
      */
     private function closeConnection():void
     {
       application.trace("<" + this + " NetConnectionWidget closeConnection> called.", 4);
+      const wasConnected:Boolean = application.getNetConnectionManager().isConnectionGroupConnected(
+        NetConnectionManagerDemo.CONNECTION_GROUP_KEY);
       application.getNetConnectionManager().closeEveryConnections(
         NetConnectionManagerDemo.CONNECTION_GROUP_KEY);
       application.getNetConnectionManager().setConnectionGroupHandlers(
         NetConnectionManagerDemo.CONNECTION_GROUP_KEY, null, null);
+      if (wasConnected)
+      {
+        application.getToastManager().showToast(EnumTextKeysDemo.WIDGET_WEB_TOAST_DISCONNECTED()
+          , EnumToastTypes.TOAST_INFO());
+      }
     }
     /**
      * Displays the state of the connection and switches the button of the call by it: that
@@ -235,7 +248,8 @@ package com.kisscodesystems.KissAs3Dm.widget
     }
     /**
      * Displays the state of the connection every time it reports a new one: that is how
-     * the connecting, the standing connection and the losing of it are seen.
+     * the connecting, the standing connection and the losing of it are seen. The standing
+     * connection and the closing of it by the server are told by a toast as well.
      * @param e the net status event of that connection
      */
     private function netStatus(e:NetStatusEvent):void
@@ -247,6 +261,28 @@ package com.kisscodesystems.KissAs3Dm.widget
         lastStatusCode = "" + e.info.code;
       }
       displayState();
+      showStatusToast();
+    }
+    /**
+     * Tells the last status of the connection by a toast when it is one the one using this
+     * application has to know of: the connection stands, or the server has closed it.
+     */
+    private function showStatusToast():void
+    {
+      application.trace("<" + this + " NetConnectionWidget showStatusToast> called.", 4);
+      switch (lastStatusCode)
+      {
+        case "NetConnection.Connect.Success":
+          application.getToastManager().showToast(EnumTextKeysDemo.WIDGET_WEB_TOAST_CONNECTED()
+            , EnumToastTypes.TOAST_INFO());
+          break;
+        case "NetConnection.Connect.Closed":
+          application.getToastManager().showToast(EnumTextKeysDemo.WIDGET_WEB_TOAST_CLOSED_BY_SERVER()
+            , EnumToastTypes.TOAST_WARNING());
+          break;
+        default:
+          break;
+      }
     }
     /**
      * Displays the failure of the connection: the answer of a call that was on its way at

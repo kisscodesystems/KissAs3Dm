@@ -24,6 +24,8 @@
  *   an extender only tells what the component of its own brings on top of them
  * - the second content displays the code writing the example object the way it stands
  *   at the moment, and that code can be copied to the clipboard
+ * - the button bar of the contents is hidden, so a link docked under the rows leads to
+ *   that code and a link in front of the button of the copying leads back
  * - the scrolling of both contents is switched off in both directions: the rows and
  *   the code have a scroll of their own, so there is nothing left for those to scroll
  */
@@ -60,6 +62,8 @@ package com.kisscodesystems.KissAs3Dm.widget
     protected var exampleElement:BaseSprite = null;
     // the content of the rows of the properties, the one that is scrolled
     protected var rowsContent:ContentSingle = null;
+    // the link docked under the rows, leading to the content of the code
+    private var getCodeOBJ:ButtonLink = null;
     // the name the code of the current state calls the example object by
     protected var codeVarName:String = "exampleElement";
     // the number of the columns the content of the rows stands in: the name of a
@@ -67,11 +71,12 @@ package com.kisscodesystems.KissAs3Dm.widget
     private var numOfColumns:int = 3;
     // the cell index the next row of that content begins at
     private var nextRowCellIndex:int = 0;
-    // The width one column of that content stands with, and the elements it has to be
-    // given to. An input and a picker take the width of the caller, and a label of the
-    // first or of the third column is kept inside that width to leave the two other
-    // columns the room of their own.
-    private var columnDw:int = 0;
+    // The widths the columns of that content stand with, and the elements they have to
+    // be given to. An input and a picker take the width of the middle column, the one of
+    // the callers, and a label of the first or of the third column is kept inside the
+    // width of the side columns to leave the two other columns the room of their own.
+    private var sideColumnDw:int = 0;
+    private var middleColumnDw:int = 0;
     private var sizedElementsARR:Array = null;
     private var maxWidthLabelsARR:Array = null;
     // the number of the items the pickers of these widgets display at the same time
@@ -84,9 +89,11 @@ package com.kisscodesystems.KissAs3Dm.widget
     private var dimensionsToSet:int = 200;
     // the index of the content displaying the code of the example object
     private var indexCode:int = -1;
-    // the first line of that content: the button copying that code and the label telling
-    // that it has been copied, standing next to it in a sprite of the two of them
+    // the first line of that content: the link leading back to the rows, the button
+    // copying that code and the label telling that it has been copied, standing next to
+    // each other in a sprite of the three of them
     private var codeHeaderSprite:BaseSprite = null;
+    private var backOBJ:ButtonLink = null;
     private var copyOBJ:ButtonText = null;
     private var copiedVAL:TextLabel = null;
     // the milliseconds the label of the copying is displayed for, and the timer taking it
@@ -151,6 +158,7 @@ package com.kisscodesystems.KissAs3Dm.widget
       // object or this widget takes another height
       setOrientation(indexBasic, EnumOrientations.ORIENTATION_DOCK());
       createExampleElement();
+      createGetCodeLink();
       createRowsContent();
       createRows();
       createCodeContent();
@@ -181,6 +189,14 @@ package com.kisscodesystems.KissAs3Dm.widget
     {
       application.trace("<" + this + " PropertyWidget createRows> called.", 4);
       application.trace("<" + this + " PropertyWidget createRows> the extenders of this class build their rows here.", 3);
+    }
+    /**
+     * Returns the content the rows of the properties stand in, the one that is scrolled,
+     * for the tests.
+     */
+    public function getRowsContent():ContentSingle
+    {
+      return rowsContent;
     }
     /**
      * Returns the code writing the example object the way it stands at the moment. Every
@@ -454,10 +470,14 @@ package com.kisscodesystems.KissAs3Dm.widget
       dispatcherOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CLICK(), dispatcherClick);
       toBeVisibleOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CLICK(), toBeVisibleClick);
       rowsContent.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_DIMENSIONS_CHANGED(), rowsContentResized);
+      rowsContent.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_EDGE_INSETS_CHANGED(), rowsContentResized);
       // the content of the code is the one that could not be built at all, and then there
       // is neither a button of the copying nor a box of that code to be listened to
       if (indexCode > -1)
       {
+        getCodeOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CLICK(), getCodeClick);
+        backOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CLICK(), backClick);
+        backOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_DIMENSIONS_CHANGED(), codeHeaderResized);
         copyOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_CLICK(), copyClick);
         copyOBJ.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_DIMENSIONS_CHANGED(), codeHeaderResized);
         copiedVAL.getBaseEventDispatcher().addEventListener(EnumEvents.EVENT_DIMENSIONS_CHANGED(), codeHeaderResized);
@@ -467,7 +487,10 @@ package com.kisscodesystems.KissAs3Dm.widget
     /**
      * Registers the listeners of the application: the columns of this widget are measured
      * by the room of its content and by the margin of the application, so they are counted
-     * again every time that margin changes.
+     * again every time that margin changes. The empty rows are as tall as one bright text
+     * field, and the font size, the font face, the bold and the italic of the application
+     * all change that height, so they are drawn again every time the bright text format
+     * changes.
      */
     protected function addListenersToApplication():void
     {
@@ -711,6 +734,20 @@ package com.kisscodesystems.KissAs3Dm.widget
       return b ? EnumTextKeys.YN_YES() : EnumTextKeys.YN_NO();
     }
     /**
+     * Builds the link leading to the content of the code. It is docked to the bottom of the
+     * content of this widget, so it is seen all the time, under the rows. The docked
+     * elements take their room in the order they have been added in, so this link has to
+     * be added before the content of the rows, the one filling the room that is left.
+     */
+    private function createGetCodeLink():void
+    {
+      application.trace("<" + this + " PropertyWidget createGetCodeLink> called.", 4);
+      getCodeOBJ = new ButtonLink(application);
+      addToContent(indexBasic, getCodeOBJ, 1);
+      setElementDock(indexBasic, getCodeOBJ, EnumDocks.DOCK_BOTTOM());
+      getCodeOBJ.setLabel(EnumTextKeysDemo.WIDGET_ACTION_GET_CODE());
+    }
+    /**
      * Builds the content the rows of the properties stand in. It is docked to the middle
      * of the content of this widget and it is filled, so it takes the whole room the
      * example object has left, and it takes it again every time that room changes. It is
@@ -720,16 +757,18 @@ package com.kisscodesystems.KissAs3Dm.widget
     {
       application.trace("<" + this + " PropertyWidget createRowsContent> called.", 4);
       rowsContent = new ContentSingle(application);
-      addToContent(indexBasic, rowsContent, 1, false);
+      addToContent(indexBasic, rowsContent, 2, false);
       setElementDock(indexBasic, rowsContent, EnumDocks.DOCK_CENTER());
       setElementFill(indexBasic, rowsContent, true);
       rowsContent.setElementsFix(numOfColumns - 1);
     }
     /**
      * Builds the second content of this widget: the code writing the example object the
-     * way it stands at the moment. The button copying that code and the label telling
-     * that it has been copied stand in one sprite, which is docked to the top of this
-     * content, and the box of the code fills the room that is left under it.
+     * way it stands at the moment. The link leading back to the rows, the button copying
+     * that code and the label telling that it has been copied stand in one sprite, which
+     * is docked to the top of this content, and the box of the code fills the room that
+     * is left under it. When this content can not be built, the link leading to it is
+     * hidden: there is nothing for it to lead to.
      */
     private function createCodeContent():void
     {
@@ -738,12 +777,16 @@ package com.kisscodesystems.KissAs3Dm.widget
       if (indexCode < 0)
       {
         application.trace("<" + this + " PropertyWidget createCodeContent> the content of the code could not be built!", 6);
+        getCodeOBJ.setSpriteVisible(false);
         return;
       }
       setOrientation(indexCode, EnumOrientations.ORIENTATION_DOCK());
       codeHeaderSprite = new BaseSprite(application);
       addToContent(indexCode, codeHeaderSprite, 0);
       setElementDock(indexCode, codeHeaderSprite, EnumDocks.DOCK_TOP());
+      backOBJ = new ButtonLink(application);
+      codeHeaderSprite.addChild(backOBJ);
+      backOBJ.setLabel(EnumTextKeysDemo.WIDGET_ACTION_BACK());
       copyOBJ = new ButtonText(application);
       codeHeaderSprite.addChild(copyOBJ);
       copyOBJ.setLabel(EnumTextKeysDemo.WIDGET_ACTION_COPY());
@@ -794,9 +837,10 @@ package com.kisscodesystems.KissAs3Dm.widget
       }
     }
     /**
-     * Places the button of the copying and the label of it next to each other, and takes
-     * the dimensions of the sprite holding the two of them afterwards: that sprite is the
-     * element the content of the code measures its first strip by.
+     * Places the link leading back, the button of the copying and the label of it next to
+     * each other, every one of them in the vertical middle of the tallest one, and takes
+     * the dimensions of the sprite holding the three of them afterwards: that sprite is
+     * the element the content of the code measures its first strip by.
      */
     private function reposCodeHeader():void
     {
@@ -806,11 +850,11 @@ package com.kisscodesystems.KissAs3Dm.widget
         return;
       }
       const margin:int = application.getDynamicsConfig().getAppMargin();
-      copyOBJ.setCxy(0, 0);
-      copiedVAL.setCxy(copyOBJ.getCx(true) + margin
-        , int((copyOBJ.getDh() - copiedVAL.getDh()) / 2));
-      codeHeaderSprite.setDwh(copiedVAL.getCx(true)
-        , Math.max(copyOBJ.getDh(), copiedVAL.getDh()));
+      const headerDh:int = Math.max(backOBJ.getDh(), copyOBJ.getDh(), copiedVAL.getDh());
+      backOBJ.setCxy(0, int((headerDh - backOBJ.getDh()) / 2));
+      copyOBJ.setCxy(backOBJ.getCx(true) + margin, int((headerDh - copyOBJ.getDh()) / 2));
+      copiedVAL.setCxy(copyOBJ.getCx(true) + margin, int((headerDh - copiedVAL.getDh()) / 2));
+      codeHeaderSprite.setDwh(copiedVAL.getCx(true), headerDh);
     }
     /**
      * Writes the code of the current state of the example object into the box of it.
@@ -826,51 +870,91 @@ package com.kisscodesystems.KissAs3Dm.widget
       codeTextBox.setLabel(codeText);
     }
     /**
-     * Gives the width of one column to every element that does not take a width of its
-     * own. An input and a picker are as wide as they are told to be, and a label of the
-     * first or of the third column is kept inside that width, so a long text of it is
-     * broken into several lines instead of pushing the columns next to it away. The
-     * switchers, the potmeters and the links are left alone: those take the width their
-     * own labels need.
+     * Gives the widths of the columns to every element that does not take a width of its
+     * own, so the three columns fill the room of the rows exactly (see getColumnsDw) and
+     * nothing is scrolled horizontally. An input and a picker are as wide as the middle
+     * column, and a label of the first or of the third column is kept inside the width of
+     * the side columns, so a long text of it is broken into several lines instead of
+     * pushing the columns next to it away. The switchers, the potmeters and the links are
+     * left alone: those take the width their own labels need, so the middle column is
+     * never narrower than the widest cell of them (several links may stand in one cell),
+     * and the side columns share the room that column leaves.
      */
     private function resizeColumns():void
     {
       application.trace("<" + this + " PropertyWidget resizeColumns> called.", 4);
-      const newColumnDw:int = getColumnDw();
-      if (newColumnDw <= 0 || columnDw == newColumnDw)
+      const columnsDw:int = getColumnsDw();
+      const middleDw:int = Math.max(int(columnsDw / numOfColumns), getWidestOwnWidthCellDw());
+      const sideDw:int = int((columnsDw - middleDw) / (numOfColumns - 1));
+      if (sideDw <= 0 || (sideColumnDw == sideDw && middleColumnDw == middleDw))
       {
-        application.trace("<" + this + " PropertyWidget resizeColumns> nothing to do with: " + newColumnDw, 3);
+        application.trace("<" + this + " PropertyWidget resizeColumns> nothing to do with: " + sideDw + ", " + middleDw, 3);
         return;
       }
-      columnDw = newColumnDw;
+      sideColumnDw = sideDw;
+      middleColumnDw = middleDw;
       var i:int = 0;
       for (i = 0; i < sizedElementsARR.length; i++)
       {
-        BaseSprite(sizedElementsARR[i]).setDw(columnDw);
+        BaseSprite(sizedElementsARR[i]).setDw(middleColumnDw);
       }
       for (i = 0; i < maxWidthLabelsARR.length; i++)
       {
-        TextLabel(maxWidthLabelsARR[i]).setMaxWidth(columnDw, true);
+        TextLabel(maxWidthLabelsARR[i]).setMaxWidth(sideColumnDw, true);
       }
     }
     /**
-     * Returns the width one column of the content can take: the room of that content
-     * without the gaps it leaves around and between its cells, shared by the columns.
+     * Returns the width the columns of the content can take together: the room of that
+     * content without the gaps it leaves around and between its cells. The room the side
+     * strips of its scroll keep on its left and on its right while the rows are scrolled
+     * vertically is left out as well (see the edge insets of BaseScroll), so the rows
+     * stand between those strips.
      */
-    private function getColumnDw():int
+    private function getColumnsDw():int
     {
-      application.trace("<" + this + " PropertyWidget getColumnDw> called.", 4);
+      application.trace("<" + this + " PropertyWidget getColumnsDw> called.", 4);
       const gap:int = rowsContent.getGapFactor() * application.getDynamicsConfig().getAppMargin();
-      const columnsDw:int = rowsContent.getDw() - (numOfColumns + 1) * gap;
-      return int(columnsDw / numOfColumns);
+      const insetDw:int = rowsContent.getBaseScroll() == null ? 0 : rowsContent.getBaseScroll().getEdgeInsetDw();
+      return rowsContent.getDw() - 2 * insetDw - (numOfColumns + 1) * gap;
+    }
+    /**
+     * Returns the width of the widest cell of the middle column holding the elements that
+     * take the width of their own (the switchers, the potmeters and the links): the
+     * elements sharing one cell stand next to each other, so a cell is as wide as their
+     * widths together.
+     */
+    private function getWidestOwnWidthCellDw():int
+    {
+      application.trace("<" + this + " PropertyWidget getWidestOwnWidthCellDw> called.", 4);
+      const cellDws:Object = new Object();
+      var widest:int = 0;
+      const sprite:BaseSprite = rowsContent.getBaseSprite();
+      for (var i:int = 0; i < sprite.numChildren; i++)
+      {
+        const element:BaseSprite = sprite.getChildAt(i) as BaseSprite;
+        if (element == null || sizedElementsARR.indexOf(element) > -1 || maxWidthLabelsARR.indexOf(element) > -1)
+        {
+          continue;
+        }
+        const cellIndex:int = rowsContent.getCellIndex(element);
+        if (cellIndex < 0 || cellIndex % numOfColumns != 1)
+        {
+          continue;
+        }
+        cellDws[cellIndex] = (cellDws[cellIndex] == undefined ? 0 : cellDws[cellIndex]) + element.getDw();
+        widest = Math.max(widest, cellDws[cellIndex]);
+      }
+      return widest;
     }
     /**
      * Counts the columns again after the content of the rows has been resized: it is the
      * room of those columns. This widget can be resized by the one using the application,
      * it takes other dimensions in the mobile widget mode as well, and the example object
      * standing above that content can take another height at any time, so that room
-     * changes over and over again.
-     * @param e the dimensions changed event of the content of the rows
+     * changes over and over again. The room the side strips of its scroll keep changes it
+     * as well: they keep it only while the rows are scrolled vertically.
+     * @param e the dimensions changed or the edge insets changed event of the content of
+     * the rows
      */
     private function rowsContentResized(e:Event):void
     {
@@ -1041,6 +1125,27 @@ package com.kisscodesystems.KissAs3Dm.widget
       displayEveryCurrentValue();
     }
     /**
+     * Leads to the content of the code. The code is written by the activeContentChanged
+     * below, the one following that change of the content.
+     * @param e the click event of the link leading to the code
+     */
+    private function getCodeClick(e:Event):void
+    {
+      application.trace("<" + this + " PropertyWidget getCodeClick> called.", 4);
+      application.trace("<" + this + " PropertyWidget getCodeClick> e: " + e, 3);
+      setActiveContent(indexCode);
+    }
+    /**
+     * Leads back to the first content, the one of the rows of the properties.
+     * @param e the click event of the link leading back
+     */
+    private function backClick(e:Event):void
+    {
+      application.trace("<" + this + " PropertyWidget backClick> called.", 4);
+      application.trace("<" + this + " PropertyWidget backClick> e: " + e, 3);
+      setActiveContent(indexBasic);
+    }
+    /**
      * Writes the code of the current state into the box of it as soon as the content of
      * the code has become the active one. That code is not written while the rows of the
      * properties are the ones being displayed: it is asked for once, when it is about to
@@ -1143,10 +1248,12 @@ package com.kisscodesystems.KissAs3Dm.widget
       super.destroy();
       exampleElement = null;
       rowsContent = null;
+      getCodeOBJ = null;
       codeVarName = null;
       numOfColumns = 0;
       nextRowCellIndex = 0;
-      columnDw = 0;
+      sideColumnDw = 0;
+      middleColumnDw = 0;
       sizedElementsARR = null;
       maxWidthLabelsARR = null;
       listPickerCNT = 0;
@@ -1154,6 +1261,7 @@ package com.kisscodesystems.KissAs3Dm.widget
       dimensionsToSet = 0;
       indexCode = -1;
       codeHeaderSprite = null;
+      backOBJ = null;
       copyOBJ = null;
       copiedVAL = null;
       copiedMs = 0;

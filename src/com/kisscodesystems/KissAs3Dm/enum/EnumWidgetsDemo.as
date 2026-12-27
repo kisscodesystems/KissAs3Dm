@@ -91,6 +91,13 @@ package com.kisscodesystems.KissAs3Dm.enum
       return "Switcher";
     }
     /**
+     * Returns the header of the widget of the ButtonFile component.
+     */
+    public static function BUTTONFILE():String
+    {
+      return "ButtonFile";
+    }
+    /**
      * Returns the header of the widget of the ColorPicker component.
      */
     public static function COLORPICKER():String
@@ -131,6 +138,13 @@ package com.kisscodesystems.KissAs3Dm.enum
     public static function LISTPANEL():String
     {
       return "ListPanel";
+    }
+    /**
+     * Returns the header of the widget of the Country component.
+     */
+    public static function COUNTRY():String
+    {
+      return "Country";
     }
     /**
      * Returns the header of the widget of the ContentSingle component.
@@ -254,6 +268,13 @@ package com.kisscodesystems.KissAs3Dm.enum
     public static function NETCONNECTION():String
     {
       return "NetConnection";
+    }
+    /**
+     * Returns the header of the widget of the ToastManager.
+     */
+    public static function TOASTMANAGER():String
+    {
+      return "ToastManager";
     }
   }
 }

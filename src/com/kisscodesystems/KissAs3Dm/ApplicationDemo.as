@@ -320,16 +320,20 @@ package com.kisscodesystems.KissAs3Dm
               , EnumIconsDemo.textarea(), EnumIconsDemo.textinput()])
           + topicOfTheMenu(EnumTextKeysDemo.MENU_BUTTONS()
               , [EnumWidgetsDemo.BUTTONTEXT(), EnumWidgetsDemo.BUTTONLINK()
-              , EnumWidgetsDemo.BUTTONBAR(), EnumWidgetsDemo.SWITCHER()]
+              , EnumWidgetsDemo.BUTTONBAR(), EnumWidgetsDemo.SWITCHER()
+              , EnumWidgetsDemo.BUTTONFILE()]
               , [EnumIconsDemo.buttontext(), EnumIconsDemo.buttonlink()
-              , EnumIconsDemo.buttonbar(), EnumIcons.switchon()])
+              , EnumIconsDemo.buttonbar(), EnumIcons.switchon()
+              , EnumIcons.file()])
           + topicOfTheMenu(EnumTextKeysDemo.MENU_PICKERS()
               , [EnumWidgetsDemo.COLORPICKER(), EnumWidgetsDemo.COLORPANEL()
               , EnumWidgetsDemo.DATEPICKER(), EnumWidgetsDemo.DATEPANEL()
-              , EnumWidgetsDemo.LISTPICKER(), EnumWidgetsDemo.LISTPANEL()]
+              , EnumWidgetsDemo.LISTPICKER(), EnumWidgetsDemo.LISTPANEL()
+              , EnumWidgetsDemo.COUNTRY()]
               , [EnumIconsDemo.colorpicker(), EnumIconsDemo.colorpanel()
               , EnumIconsDemo.pickers(), EnumIcons.calendar()
-              , EnumIcons.list(), EnumIcons.listing()])
+              , EnumIcons.list(), EnumIcons.listing()
+              , EnumIcons.list()])
           + topicOfTheMenu(EnumTextKeysDemo.MENU_CONTENTS()
               , [EnumWidgetsDemo.CONTENTSINGLE(), EnumWidgetsDemo.CONTENTMULTIPLE()
               , EnumWidgetsDemo.WIDGET(), EnumWidgetsDemo.APPLICATION()]
@@ -345,10 +349,12 @@ package com.kisscodesystems.KissAs3Dm
           + topicOfTheMenu(EnumTextKeysDemo.MENU_OTHERS()
               , [EnumWidgetsDemo.BOARD(), EnumWidgetsDemo.WATCH()
               , EnumWidgetsDemo.RATER(), EnumWidgetsDemo.POTMETER()
-              , EnumWidgetsDemo.XMLLISTER(), EnumWidgetsDemo.MORE()]
+              , EnumWidgetsDemo.XMLLISTER(), EnumWidgetsDemo.MORE()
+              , EnumWidgetsDemo.TOASTMANAGER()]
               , [EnumIconsDemo.board(), EnumIcons.watch()
               , EnumIcons.starfull(), EnumIcons.potmeter()
-              , EnumIconsDemo.xmllister(), EnumIcons.more()])
+              , EnumIconsDemo.xmllister(), EnumIcons.more()
+              , EnumIcons.info()])
           + topicOfTheMenu(EnumTextKeysDemo.MENU_WEB()
               , [EnumWidgetsDemo.URLREQUEST(), EnumWidgetsDemo.NETCONNECTION()]
               , [EnumIcons.refresharrow(), EnumIcons.lightning()])

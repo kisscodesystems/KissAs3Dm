@@ -13,7 +13,7 @@ $KISSAS3FW_SRC = ''
 $LICENSE_FILE = ''
 # For example
 # $JAVA = 'C:\Program Files\Java\jdk-21\bin\java.exe'
-# $AIRSDK_HOME = 'C:\AIRSDK_51.2.1'
+# $AIRSDK_HOME = 'C:\AIR_SDK_51.4.1'
 # $KISSAS3FW_SRC = 'C:\sources\KissAs3Fw\src'
 # $LICENSE_FILE = 'C:\adt.lic'
 
@@ -24,7 +24,7 @@ if ($JAVA -eq '')
 }
 if ($AIRSDK_HOME -eq '')
 {
-  $AIRSDK_HOME = Read-Setting 'AIRSDK_HOME' 'the folder of the air sdk, for example C:\AIRSDK_51.2.1'
+  $AIRSDK_HOME = Read-Setting 'AIRSDK_HOME' 'the folder of the air sdk, for example C:\AIR_SDK_51.4.1'
 }
 if ($KISSAS3FW_SRC -eq '')
 {
@@ -55,7 +55,7 @@ switch -CaseSensitive ($AS3_CLASSNAME)
   }
   'QuickUIDemo'
   {
-    $SWF_WIDTH = '1682'
+    $SWF_WIDTH = '1840'
   }
   default
   {

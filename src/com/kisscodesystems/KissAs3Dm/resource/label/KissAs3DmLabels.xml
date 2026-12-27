@@ -111,6 +111,10 @@
     <label lang="EN">A Switcher is a button link standing in one of two states, and one click on it switches it over to the other one and dispatches its changed event. The two states carry a name of their own, so the state of it can be read and written by the very words the application thinks in and not by a true and a false, and the boolean way is open as well: it tells at any time whether it stands in its on state and it can be switched over to that state directly.&#10;&#10;Both states carry an icon and a label of their own, and the switch icons of the framework are the ones it starts with, so a brand new switcher already shows which state it stands in. The label, the icon and the web address of the button link underneath it are driven by that state, so those setters of it do nothing at all: the state is the one single source of everything that is displayed, and a call trying to write the label directly would only take that source away.&#10;&#10;A state set from the outside can leave the changed event out, so a form filled from a server never answers its own filling: the listener of it is called by the one using the application only. Everything the button link brings is here as well: the shape that follows the mouse, the maximum width of the label, the sound of the press and the dimensions coming from that very label, so a switcher is placed into a row of buttons and it stands there as one of them.</label>
     <label lang="HU">A Switcher olyan gombhivatkozás, amely két állapot egyikében áll, és egy rá adott kattintás átváltja a másikba, majd elküldi a megváltozott eseményét. A két állapot saját nevet hordoz, így az állapota azokkal a szavakkal olvasható és írható, amelyekben az alkalmazás gondolkodik, nem pedig egy igazzal és egy hamissal, de a logikai út is nyitva áll: bármikor megmondja, hogy a bekapcsolt állapotában áll-e, és közvetlenül is átváltható abba az állapotba.&#10;&#10;Mindkét állapot saját ikont és saját feliratot hordoz, és a keretrendszer váltóikonjaival indul, így egy vadonatúj váltó is megmutatja, melyik állapotában áll. Az alatta álló gombhivatkozás feliratát, ikonját és webcímét ez az állapot vezérli, így azok a beállítók semmit nem tesznek: az állapot minden megjelenített dolog egyetlen forrása, és egy olyan hívás, amely közvetlenül írná a feliratot, csak elvenné ezt a forrást.&#10;&#10;A kívülről beállított állapot elhagyhatja a megváltozott eseményt, így egy szerverről kitöltött űrlap soha nem válaszol a saját kitöltésére: a rá figyelőt csak az alkalmazást használó hívja meg. Minden itt van, amit a gombhivatkozás ad: az egeret követő alakzat, a felirat maximális szélessége, a lenyomás hangja és a méretek, amelyek éppen ebből a feliratból adódnak, így a váltó betehető egy gombsorba, és ott áll, mint azok egyike.</label>
   </labels>
+  <labels key="WIDGETINFO_BUTTONFILE">
+    <label lang="EN">A ButtonFile picks one file of the device, a file to be uploaded to a server for example. It is a ButtonText whose label tells the state of the file all along: that a file can be browsed for, the name of the file picked, the progress of its upload in percents and the end of that upload. That label belongs to the button itself, so it can not be set from the outside.&#10;&#10;The file is browsed for in a list built inside the application by default: it opens in the place of the button, in the start directory, the directories standing first and the files after them. Picking a directory opens it, the first item opens the parent directory, and picking a file closes the list and takes that file; a click outside of the list, the tab or the escape key closes it without a file. The dialog of the operating system can be asked for instead of that list. The file filters decide the files that are offered, and the name of the file picked has to match the regular expression of the file names of the application as well: a file of any other name is dropped, and the button stands empty again.&#10;&#10;A file can be handed over from the outside too, a picture taken by a camera for example. The file picked is uploaded with a url request, the button switches itself off for the time of it, and the answer of the server is kept afterwards: the done or the fail event tells which one has happened. The permission of the files is asked for as soon as the button reaches the screen, because the list of the application reads the directories of the device.</label>
+    <label lang="HU">A ButtonFile az eszköz egy fájlját választja ki, például egy szerverre feltöltendő fájlt. Ez egy olyan ButtonText, amelynek a felirata végig a fájl állapotát mutatja: hogy fájl tallózható, a kiválasztott fájl nevét, a feltöltés előrehaladását százalékban és a feltöltés végét. Ez a felirat magáé a gombé, ezért kívülről nem állítható be.&#10;&#10;A fájl alapértelmezésben az alkalmazáson belül felépített listában tallózható: a gomb helyén nyílik meg, a kezdő könyvtárban, elöl a könyvtárakkal, utánuk a fájlokkal. Egy könyvtár kiválasztása megnyitja azt, az első elem a szülőkönyvtárat nyitja meg, egy fájl kiválasztása pedig bezárja a listát és átveszi azt a fájlt; a listán kívüli kattintás, a tab vagy az escape billentyű fájl nélkül zárja be. E lista helyett az operációs rendszer párbeszédablaka is kérhető. A fájlszűrők döntik el, mely fájlok jelennek meg, a kiválasztott fájl nevének pedig az alkalmazás fájlneveket ellenőrző reguláris kifejezésének is meg kell felelnie: minden más nevű fájlt elvet, és a gomb ismét üresen áll.&#10;&#10;Fájl kívülről is átadható, például egy kamerával készített kép. A kiválasztott fájl egy url kéréssel tölthető fel, a gomb erre az időre kikapcsolja magát, a szerver válaszát pedig utána megőrzi: a kész vagy a sikertelen esemény mondja meg, melyik történt. A fájlok engedélyét azonnal kéri, amint a gomb a képernyőre kerül, mert az alkalmazás listája az eszköz könyvtárait olvassa.</label>
+  </labels>
   <labels key="WIDGETINFO_COLORPICKER">
     <label lang="EN">A ColorPicker is a button that displays one single color and opens a ColorPanel under itself when it is clicked. Its dimensions come from the text height of the appearance of the application, so it takes no width and no height from the outside at all. The square standing in the middle of that button is the color that has been committed, painted straight onto it, and a click on that very square dispatches the changed event of the picker instead of opening the panel: the color that is standing there can be handed over without a single thing being opened.&#10;&#10;The panel closes the moment a color has been committed in it, and the picker takes that color, repaints its square and reports the change. A color is a six character rgb string, the very same string the getter answers and the setter takes, so it travels to a server and back without being converted at all. A color that is set by the code of the application can be a silent one: the changed event is not dispatched then, because the caller knows that color already and an event of it would be taken as an action of the one using the application.&#10;&#10;The panel of this picker can steal a pixel of the whole stage, and that stealing keeps the picker open: a press outside an open picker closes it otherwise, and that press would be the very click taking the pixel. The start and the stop of the stealing are forwarded as two events of their own, so the application around the picker can stop whatever else it does with the mouse while it lasts. The escape and the tab key close this picker as well, the way they close every openable component of this framework.</label>
     <label lang="HU">A ColorPicker olyan gomb, amely egyetlen színt jelenít meg, és kattintásra egy ColorPanelt nyit meg maga alatt. A méretei az alkalmazás megjelenésének szövegmagasságából adódnak, így kívülről sem szélességet, sem magasságot nem vesz át. A gomb közepén álló négyzet az elfogadott szín, egyenesen a gombra kirajzolva, és az erre a négyzetre adott kattintás nem megnyitja a panelt, hanem elküldi a választó megváltozott eseményét: az ott álló szín tehát átadható anélkül, hogy bármi megnyílna.&#10;&#10;A panel abban a pillanatban bezárul, amint egy színt elfogadtak benne, a választó pedig átveszi azt a színt, újrarajzolja a négyzetét és jelzi a változást. Egy szín hat karakteres rgb sztring, pontosan az a sztring, amit a lekérdező visszaad és a beállító átvesz, így átalakítás nélkül eljut egy szerverre és vissza. Az alkalmazás kódja által beállított szín lehet csendes is: ilyenkor a megváltozott esemény nem indul el, hiszen a hívó már ismeri azt a színt, az eseményt pedig az alkalmazást használó cselekvésének vennénk.&#10;&#10;Ennek a választónak a panelje a teljes színpad bármelyik képpontját el tudja lopni, és ez a lopás nyitva tartja a választót: egy nyitott választót egyébként bezár a rajta kívülre adott lenyomás, márpedig éppen az a lenyomás lenne a képpontot kiválasztó kattintás. A lopás kezdetét és végét két saját esemény továbbítja, így a választó körüli alkalmazás addig felfüggesztheti mindazt, amit egyébként az egérrel tesz. Az escape és a tab is bezárja ezt a választót, ahogy a keretrendszer minden megnyitható komponensét.</label>
@@ -130,6 +134,10 @@
   <labels key="WIDGETINFO_LISTPICKER">
     <label lang="EN">A ListPicker is a button that displays the selected item of a list that opens under it. The label of that button is the label of that very item together with the icon of it, and the list closes as soon as an item has been clicked. Exactly one item is selected at a time and that list can not be left empty: this picker is built of a ListPanel that has been told to hold one single selection and to forbid the empty one.&#10;&#10;The items come as arrays from the outside: the labels, the values and the icons of them, belonging to each other by their indexes. The labels can be text keys, so a picker never has to be filled again when the one using the application picks another language, and the value of the selected item is the string the application itself works with: that value is the one travelling to a server. The selection can be asked for by its index and by its value alike, it can be set from the code silently, and it can be dropped as a whole, which leaves the button of the picker empty.&#10;&#10;The width of this picker comes from the outside and the height from the label of its button while the list is closed. The open list is as tall as the number of the items it displays at the same time, and it is scrolled to the selected item the very moment it opens, so a list of hundreds of items still opens on the item that is standing on the button. Only as many elements are built as that list displays: the items walk through those few elements while the list is being scrolled.</label>
     <label lang="HU">A ListPicker olyan gomb, amely egy alatta megnyíló lista kiválasztott elemét jeleníti meg. A gomb felirata éppen ennek az elemnek a felirata, az ikonjával együtt, a lista pedig bezárul, amint egy elemre rákattintottak. Egyszerre pontosan egy elem van kiválasztva, és ez a lista nem maradhat üresen: ez a választó egy olyan ListPanelből épül fel, amelynek megmondtuk, hogy egyetlen kijelölést tartson, és hogy az üres kijelölést tiltsa meg.&#10;&#10;Az elemek kívülről, tömbökként érkeznek: a feliratok, az értékek és az ikonok, amelyek az indexük szerint tartoznak egymáshoz. A feliratok szövegkulcsok is lehetnek, így egy választót soha nem kell újra feltölteni, ha az alkalmazást használó más nyelvet választ, a kiválasztott elem értéke pedig az a sztring, amellyel maga az alkalmazás dolgozik: ez az érték jut el egy szerverre. A kijelölés az indexe és az értéke szerint egyaránt megkérdezhető, a kódból csendesen beállítható, és egészében levehető, ami üresen hagyja a választó gombját.&#10;&#10;Ennek a választónak a szélessége kívülről érkezik, a magassága pedig a gombjának a feliratából, amíg a lista zárva van. A nyitott lista annyi magas, ahány elemet egyszerre megjelenít, és abban a pillanatban a kiválasztott elemhez görgeti magát, amint megnyílik, így a több száz elemű lista is azon az elemen nyílik meg, amelyik a gombon áll. Csak annyi elem épül fel, amennyit ez a lista megjelenít: az elemek ezen a néhány építőelemen vándorolnak át, miközben a listát görgetik.</label>
+  </labels>
+  <labels key="WIDGETINFO_COUNTRY">
+    <label lang="EN">A Country is a ListPicker of the countries of the world: the 193 member states and the 2 observer states of the United Nations, in alphabetical order, under their English names, each of them with the emoji of its flag in front of its name. The flags are vector drawings, so they stay sharp at any font size, and the open list displays six countries at the same time by default.&#10;&#10;The very first item is the empty one, the "Select country..." in the language of the application, and it stays the selected one until a country has been picked: its value is an empty string and it carries no flag. The value of a country is its name in lowercase letters with every space replaced by an underscore, "united_states" for the United States, so it travels to a server and back without being converted at all.&#10;&#10;A country can be selected by that value too, a country saved earlier for example, and a value no country belongs to selects the empty item again. Everything the ListPicker brings is here as well: the changed event of a picked country, the silent selection made by the code of the application, the opening and the closing of the list and the width coming from the outside.</label>
+    <label lang="HU">A Country a világ országainak ListPickere: az Egyesült Nemzetek 193 tagállama és 2 megfigyelő állama, ábécérendben, angol nevükön, mindegyik a neve előtt álló zászlaja emojijával. A zászlók vektoros rajzok, így bármilyen betűméreten élesek maradnak, a megnyitott lista pedig alapértelmezésben egyszerre hat országot jelenít meg.&#10;&#10;A legelső elem az üres elem, az alkalmazás nyelvén megjelenő "Válasszon országot...", és ez marad kiválasztva, amíg egy országot ki nem választottak: az értéke üres sztring, és nincs zászlaja. Egy ország értéke a neve kisbetűkkel, minden szóközt aláhúzásjelre cserélve, az Egyesült Államoké például "united_states", így átalakítás nélkül eljut egy szerverre és vissza.&#10;&#10;Egy ország ezzel az értékkel is kiválasztható, például egy korábban elmentett ország, és az az érték, amelyhez nem tartozik ország, ismét az üres elemet választja ki. Minden itt van, amit a ListPicker ad: a kiválasztott ország megváltozott eseménye, az alkalmazás kódja által végzett csendes kiválasztás, a lista megnyitása és bezárása, valamint a kívülről érkező szélesség.</label>
   </labels>
   <labels key="WIDGETINFO_LISTPANEL">
     <label lang="EN">A ListPanel is a scrollable list of selectable items, and the ListPicker is built of it. The labels, the values, the icons and the indentations of the items come as arrays from the outside, and those indentations are what a tree of items is drawn with: an item that is indented by one tabulator stands under the one above it. One single item of the list can be refreshed as well, without every array being given again.&#10;&#10;One item or more than one item can be selected, and the empty selection can be allowed or forbidden: a list that can not be left empty selects its very first item the moment that rule is set while nothing is selected, and going back from the multiple selection to the single one keeps the first selected item only and reports that change. The changed event is dispatched when the selection really changes, and it can be asked to be dispatched on every click as well, which is what a list of commands needs: the very same command has to be able to be picked twice in a row.&#10;&#10;Only as many elements are built as this list displays at the same time, and those elements show the window of the items the scroll stands at: the items walk through them while the list is being scrolled, so a list of thousands of items costs the elements of one single screen. The height comes from the number of those elements and the width from the outside. The item the mouse stands on is marked softly and the selected ones are marked strongly, and the list stops following that mouse as soon as it is switched off.</label>
@@ -203,6 +211,10 @@
     <label lang="EN">The NetConnection manager carries the rtmp communication of the application: it opens the socket connections that stay alive, calls the methods of the server on them and hands the results back to the caller. It knows no address of any server by itself either: an application extending this framework builds the connections of its own, with the client object, the parameters of the connecting and the handlers of the status and of the errors of them, and those settings are kept, so the very same connection can be opened again whenever it is needed.&#10;&#10;The connections stand in groups the same way the http ones do, one group per application, and the connections of a group are the servers that application stands on. One connection of a group is open at a time, the default one of it, and the methods of that group are called on it. When it fails, the manager opens another server of the very same group silently and that server becomes the default one, so the one using the application sees a connection that has been standing all along. It stops once every server of the group has failed to take that connection, so a group that can not be reached at all is left alone instead of being knocked on for ever, and a connection that stands makes every server of the group one to be tried again. The status messages of the streams the connections carry are named here one by one, so the objects playing or publishing a stream can follow what happens to it, and every connection can be closed one by one, by groups or all of them at once.</label>
     <label lang="HU">A NetConnection kezelője viszi az alkalmazás rtmp kommunikációját: megnyitja az életben maradó socket kapcsolatokat, meghívja rajtuk a szerver metódusait, és az eredményeket visszaadja a hívónak. Magától ez sem ismeri egyetlen szerver címét sem: a keretrendszert kiterjesztő alkalmazás építi fel a saját kapcsolatait, a kliens objektummal, a csatlakozás paramétereivel, valamint a státuszuk és a hibáik kezelőivel együtt, ezeket a beállításokat pedig megőrzi, így ugyanaz a kapcsolat bármikor újra megnyitható.&#10;&#10;A kapcsolatok ugyanúgy csoportokban állnak, mint a http-sek, alkalmazásonként egy csoportban, és egy csoport kapcsolatai azok a szerverek, amelyeken az az alkalmazás áll. Egy csoportból egyszerre egy kapcsolat van nyitva, az alapértelmezett, és annak a csoportnak a metódusait azon hívja meg. Amikor az elakad, a kezelő csendben megnyit egy másik szervert ugyanabból a csoportból, és az lesz az alapértelmezett, így az alkalmazást használó olyan kapcsolatot lát, amely mindvégig állt. Akkor áll meg, ha a csoport minden szervere elakadt ezzel a kapcsolattal, így az egyáltalán el nem érhető csoportot békén hagyja ahelyett, hogy örökké zörgetné, egy álló kapcsolat pedig a csoport minden szerverét újra próbálhatóvá teszi. A kapcsolatok által vitt streamek státuszüzenetei egyenként meg vannak nevezve itt, így a streamet lejátszó vagy közvetítő objektumok követni tudják, mi történik vele, minden kapcsolat pedig lezárható egyenként, csoportonként vagy egyszerre az összes.</label>
   </labels>
+  <labels key="WIDGETINFO_TOASTMANAGER">
+    <label lang="EN">The ToastManager displays short messages telling the one using the application about something that has happened: that the connection to the server stands, that it has been closed, that something has been saved. Every message is a new toast standing on the very top of the application, over the alerts as well, and a newer message never replaces an older one: they stand in the right bottom corner one above the other, the newest one at the bottom, and the ones left move down when one of them goes away.&#10;&#10;A message is given by three things: its code, the text key of the text to be displayed, so the toast follows the language in use; its type, an information, a warning or an error, which decides the emoji in front of the text; and its close timeout in milliseconds, four seconds when it is not given. A toast with a timeout closes itself once that time is over and it has no close button at all, it does not even take the mouse, so it never covers anything. A toast with a timeout of zero stays until the close button standing at its right is pressed.&#10;&#10;The example toast above is a Toast object of its own, the one the manager builds for every message: it closes itself as well, but this widget keeps it, so its closed event can be seen. The link of the manager displays the very same message the real way.</label>
+    <label lang="HU">A ToastManager rövid üzeneteket jelenít meg, amelyek valamilyen eseményről tájékoztatják az alkalmazás használóját: hogy áll a kapcsolat a szerverrel, hogy lezárult, hogy valami mentésre került. Minden üzenet egy új toast az alkalmazás legtetején, még a figyelmeztetések felett is, és egy újabb üzenet sosem lép egy régebbi helyére: a jobb alsó sarokban állnak egymás felett, a legújabb legalul, a megmaradók pedig lejjebb csúsznak, amikor valamelyik eltűnik.&#10;&#10;Egy üzenetet három dolog ad meg: a kódja, a megjelenítendő szöveg kulcsa, így a toast követi a használt nyelvet; a típusa, információ, figyelmeztetés vagy hiba, ez dönti el a szöveg előtti emojit; és a bezárási ideje ezredmásodpercben, négy másodperc, ha nincs megadva. Az idővel rendelkező toast az idő leteltével magától bezárul, és egyáltalán nincs bezáró gombja, még az egeret sem fogja meg, így soha nem takar el semmit. A nulla idejű toast addig marad, amíg meg nem nyomják a jobb oldalán álló bezáró gombot.&#10;&#10;A fenti példa toast egy önálló Toast objektum, ugyanaz, amelyet a kezelő minden üzenethez felépít: ez is bezárja magát, de ez a widget megtartja, így látszik a bezárási eseménye. A kezelő linkje ugyanezt az üzenetet a valódi módon jeleníti meg.</label>
+  </labels>
   <!-- The texts of the rows the widgets demonstrate the properties of a component in. -->
   <labels key="WIDGET_EXAMPLE_TEXT">
     <label lang="EN">This is an example label.</label>
@@ -211,6 +223,22 @@
   <labels key="WIDGET_EXAMPLE_TEXT_LONG">
     <label lang="EN">This is an example text of several lines. It stands in the box above so that the box has something to scroll: the scroll is the one being dragged and the text field follows it, line by line.&#10;&#10;A second paragraph makes this text taller than the box, and a line long enough makes it wider than the box as well, which is what the horizontal scrolling is seen by after the word wrapping has been switched off.&#10;&#10;A third one closes it. Every line of it is a plain one, so this very text is displayed the same way whether the html is switched on or off.</label>
     <label lang="HU">Ez egy több sorból álló példaszöveg. A fenti dobozban áll, hogy legyen mit görgetnie annak a doboznak: a görgetőt húzza a felhasználó, a szövegmező pedig sorról sorra követi.&#10;&#10;A második bekezdés a doboznál magasabbá teszi ezt a szöveget, egy elég hosszú sor pedig a doboznál szélesebbé is, és éppen ezen látszik a vízszintes görgetés, miután a sortörést kikapcsolták.&#10;&#10;A harmadik zárja le. Minden sora egyszerű szöveg, így ez a szöveg ugyanúgy jelenik meg akkor is, ha a html be van kapcsolva, és akkor is, ha nincs.</label>
+  </labels>
+  <labels key="WIDGET_TOAST_SAVED">
+    <label lang="EN">The settings are saved.</label>
+    <label lang="HU">A beállítások mentve.</label>
+  </labels>
+  <labels key="WIDGET_TOAST_SLOW">
+    <label lang="EN">The server answers slowly.</label>
+    <label lang="HU">A szerver lassan válaszol.</label>
+  </labels>
+  <labels key="WIDGET_TOAST_FAILED">
+    <label lang="EN">The file could not be opened.</label>
+    <label lang="HU">A fájlt nem sikerült megnyitni.</label>
+  </labels>
+  <labels key="QUICKUI_TOAST">
+    <label lang="EN">Every component of the framework stands on this one screen.</label>
+    <label lang="HU">A keretrendszer minden komponense ezen az egy képernyőn áll.</label>
   </labels>
   <labels key="WIDGET_EXAMPLE_TEXT_HTML">
     <label lang="EN">&lt;b&gt;This text is a html one.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It carries &lt;i&gt;tags of its own&lt;/i&gt;, so the box displays it &lt;u&gt;the way those tags tell&lt;/u&gt; as soon as the html of the row below has been switched on.&lt;br&gt;&lt;br&gt;A box taking plain text only displays the very tags themselves.</label>
@@ -772,6 +800,46 @@
     <label lang="EN">Left edge of the watch</label>
     <label lang="HU">Az óra bal széle</label>
   </labels>
+  <labels key="WIDGET_PROP_TOAST_MESSAGE_CODE">
+    <label lang="EN">Message code</label>
+    <label lang="HU">Üzenet kódja</label>
+  </labels>
+  <labels key="WIDGET_PROP_TOAST_MESSAGE_TYPE">
+    <label lang="EN">Message type</label>
+    <label lang="HU">Üzenet típusa</label>
+  </labels>
+  <labels key="WIDGET_PROP_TOAST_CLOSE_TIMEOUT">
+    <label lang="EN">Close timeout (ms)</label>
+    <label lang="HU">Bezárási idő (ms)</label>
+  </labels>
+  <labels key="WIDGET_PROP_TOAST_CLOSE_BUTTON">
+    <label lang="EN">Close button</label>
+    <label lang="HU">Bezáró gomb</label>
+  </labels>
+  <labels key="WIDGET_PROP_TOAST_MANAGER">
+    <label lang="EN">The manager</label>
+    <label lang="HU">A kezelő</label>
+  </labels>
+  <labels key="WIDGET_PROP_FILE_FILTERS">
+    <label lang="EN">File filters</label>
+    <label lang="HU">Fájlszűrők</label>
+  </labels>
+  <labels key="WIDGET_PROP_BROWSE_IN_APPLICATION">
+    <label lang="EN">Browse in the app</label>
+    <label lang="HU">Tallózás az alkalmazásban</label>
+  </labels>
+  <labels key="WIDGET_PROP_SELECTED_FILE">
+    <label lang="EN">Selected file</label>
+    <label lang="HU">Kiválasztott fájl</label>
+  </labels>
+  <labels key="WIDGET_PROP_BROWSING">
+    <label lang="EN">Browsing</label>
+    <label lang="HU">Tallózás</label>
+  </labels>
+  <labels key="WIDGET_PROP_UPLOAD_ANSWER">
+    <label lang="EN">Answer of the upload</label>
+    <label lang="HU">A feltöltés válasza</label>
+  </labels>
   <labels key="WIDGET_PROP_RATE">
     <label lang="EN">Rate</label>
     <label lang="HU">Értékelés</label>
@@ -1144,6 +1212,10 @@
     <label lang="EN">Scroll to it</label>
     <label lang="HU">Odagörgetés</label>
   </labels>
+  <labels key="WIDGET_ACTION_RANDOM_COUNTRY">
+    <label lang="EN">Random country</label>
+    <label lang="HU">Véletlen ország</label>
+  </labels>
   <labels key="WIDGET_ACTION_REPOS_STATIC_CONTENT">
     <label lang="EN">Reposition</label>
     <label lang="HU">Újrarendezés</label>
@@ -1171,6 +1243,22 @@
   <labels key="WIDGET_ACTION_OPEN">
     <label lang="EN">Open</label>
     <label lang="HU">Megnyitás</label>
+  </labels>
+  <labels key="WIDGET_ACTION_SHOW_TOAST">
+    <label lang="EN">Show it</label>
+    <label lang="HU">Megjelenítés</label>
+  </labels>
+  <labels key="WIDGET_ACTION_CLOSE_ALL_TOASTS">
+    <label lang="EN">Close all</label>
+    <label lang="HU">Mind bezárása</label>
+  </labels>
+  <labels key="WIDGET_ACTION_BROWSE">
+    <label lang="EN">Browse</label>
+    <label lang="HU">Tallózás</label>
+  </labels>
+  <labels key="WIDGET_ACTION_CLOSE_FILE_LIST">
+    <label lang="EN">Close the list</label>
+    <label lang="HU">A lista bezárása</label>
   </labels>
   <labels key="WIDGET_ACTION_CLOSE">
     <label lang="EN">Close</label>
@@ -1264,6 +1352,14 @@
     <label lang="EN">Copy</label>
     <label lang="HU">Másolás</label>
   </labels>
+  <labels key="WIDGET_ACTION_GET_CODE">
+    <label lang="EN">Get code of current settings</label>
+    <label lang="HU">A jelenlegi beállítások kódja</label>
+  </labels>
+  <labels key="WIDGET_ACTION_BACK">
+    <label lang="EN">Back</label>
+    <label lang="HU">Vissza</label>
+  </labels>
   <labels key="WIDGET_CODE_COPIED">
     <label lang="EN">The code is on the clipboard.</label>
     <label lang="HU">A kód a vágólapon van.</label>
@@ -1300,6 +1396,18 @@
   <labels key="WIDGET_WEB_NOTCONNECTED">
     <label lang="EN">not connected</label>
     <label lang="HU">nincs kapcsolat</label>
+  </labels>
+  <labels key="WIDGET_WEB_TOAST_CONNECTED">
+    <label lang="EN">Connected to the server.</label>
+    <label lang="HU">Kapcsolódva a szerverhez.</label>
+  </labels>
+  <labels key="WIDGET_WEB_TOAST_DISCONNECTED">
+    <label lang="EN">Disconnected from the server.</label>
+    <label lang="HU">Kapcsolat bontva a szerverrel.</label>
+  </labels>
+  <labels key="WIDGET_WEB_TOAST_CLOSED_BY_SERVER">
+    <label lang="EN">The server has closed the connection.</label>
+    <label lang="HU">A szerver bontotta a kapcsolatot.</label>
   </labels>
   <labels key="WIDGET_WEB_SERVER">
     <label lang="EN">The server in use:</label>

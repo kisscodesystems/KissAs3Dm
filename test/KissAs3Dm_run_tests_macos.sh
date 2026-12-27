@@ -45,7 +45,7 @@ ROOT="$(pwd)"
 source "$ROOT/read_setting.sh"
 if [ -z "$AIRSDK" ]
 then
-  AIRSDK=$(read_setting AIRSDK_HOME "the folder of the air sdk, for example /Users/myUser/AIRSDK_51.2.1")
+  AIRSDK=$(read_setting AIRSDK_HOME "the folder of the air sdk, for example /Users/myUser/AIR_SDK_51.4.1")
 fi
 # The framework the demo applications are built on is a project of its own,
 # checked out next to this one: .KISSAS3FW_SRC points at the src folder of that
@@ -150,6 +150,6 @@ run_test_application()
 # them somewhere else. See build/ApplicationDemo.xml and build/QuickUIDemo.xml, and the
 # descriptors of these two runs in the test folder.
 run_test_application "ApplicationUnitTestDemo" 1600 1000 "KissAs3Dm-results.txt" "KissAs3Dm-app.xml"
-run_test_application "QuickUIUnitTestDemo" 1682 1000 "KissAs3DmQuickUI-results.txt" "KissAs3DmQuickUI-app.xml"
+run_test_application "QuickUIUnitTestDemo" 1840 1000 "KissAs3DmQuickUI-results.txt" "KissAs3DmQuickUI-app.xml"
 
 exit "$FIRST_EXIT_CODE"
